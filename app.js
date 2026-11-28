@@ -36,6 +36,14 @@
   }
   const bookingUrlWasProvided = Boolean(String(config.booking?.url || '').trim());
   const whatsappUrl = externalAction('whatsapp');
+  const requestConfig = config.booking?.request;
+  const hasRequest = mode === 'booking' && Boolean(requestConfig && whatsappUrl && config.services?.length);
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const requestService = $('request-service');
+  const requestVariant = $('request-variant');
+  const requestRemoval = $('request-removal');
+  const requestAvailability = $('request-availability');
+  const requestError = $('request-error');
   const serviceDisplay = config.serviceDisplay || { price: true, duration: true };
 
   function setText(selector, value) {
@@ -108,10 +116,11 @@
     const paletteHost = hero ? $('gallery-palette') : $('hero-art');
     const palette = $('editorial-art');
     if (palette.parentElement !== paletteHost) paletteHost.append(palette);
+    palette.classList.toggle('reveal', Boolean(hero));
     $('studio-photo').hidden = !manifesto;
-    if (hero) $('hero-image').style.backgroundImage = `url("${hero.replaceAll('"', '%22')}")`;
+    const cover = $('hero-image').querySelector('img');
+    if (cover) cover.alt = local(config.images.heroAlt);
     if (manifesto) $('manifesto-image').style.backgroundImage = `url("${manifesto.replaceAll('"', '%22')}")`;
-    $('hero-image').setAttribute('aria-label', local(config.images.heroAlt));
     $('manifesto-image').setAttribute('aria-label', t('storyPhotoNote'));
   }
 
@@ -135,6 +144,8 @@
     applyImages();
     renderServices();
     renderGallery();
+    renderBookingWorkflow();
+    renderAftercare();
     renderHours();
     renderContacts();
     renderActions();
@@ -143,12 +154,12 @@
 
   function formatPrice(amount, currency) {
     return new Intl.NumberFormat(config.language.numberLocale || (language === 'es' ? 'es-US' : 'en-US'), {
-      style: 'currency', currency, maximumFractionDigits: 2
+      style: 'currency', currency, minimumFractionDigits: 0, maximumFractionDigits: 2
     }).format(amount);
   }
 
   function makeServiceNode(service, index) {
-    const action = mode === 'booking' ? document.createElement(bookingUrl && bookingMode === 'external' ? 'a' : 'button') : document.createElement('div');
+    const action = mode === 'booking' ? document.createElement(!hasRequest && bookingUrl && bookingMode === 'external' ? 'a' : 'button') : document.createElement('div');
     action.id = 'service-' + service.id;
     if (mode === 'basic') action.tabIndex = -1;
     action.className = 'service-row reveal' + (mode === 'basic' ? ' service-row-static' : '');
@@ -160,7 +171,11 @@
     } else if (mode === 'booking') {
       action.type = 'button';
       action.setAttribute('aria-label', `${local(service.title)} — ${t('bookNow')}`);
-      action.addEventListener('click', () => bookingUrl && bookingMode === 'modal' ? openBookingModal(action) : showBookingStatus());
+      action.addEventListener('click', () => {
+        if (hasRequest) { openRequest(service.id); return; }
+        if (bookingUrl && bookingMode === 'modal') openBookingModal(action);
+        else showBookingStatus();
+      });
     }
 
     if (service.image) {
@@ -180,6 +195,22 @@
       description.textContent = descriptionText;
       copy.append(description);
     }
+    if (Array.isArray(service.variants)) {
+      const options = document.createElement('span');
+      options.className = 'service-variants';
+      for (const variant of service.variants) {
+        const item = document.createElement('span');
+        const label = document.createElement('span');
+        const price = document.createElement('b');
+        label.textContent = local(variant.label);
+        price.textContent = formatPrice(variant.price, service.currency);
+        item.append(label, price);
+        options.append(item);
+      }
+      if (!service.variants.length) options.textContent = t('priceOnRequest');
+      copy.append(options);
+    }
+    if (Array.isArray(service.variants)) action.removeAttribute('aria-label');
     action.append(number, copy);
     if (serviceDisplay.duration) {
       const duration = document.createElement('span');
@@ -187,7 +218,7 @@
       duration.textContent = local(service.duration);
       action.append(duration);
     }
-    if (serviceDisplay.price) {
+    if (serviceDisplay.price && !Array.isArray(service.variants)) {
       const price = document.createElement('span');
       price.className = 'service-price';
       price.textContent = formatPrice(service.price, service.currency);
@@ -211,7 +242,14 @@
     list.dataset.showPrice = String(serviceDisplay.price);
     list.dataset.showDuration = String(serviceDisplay.duration);
     list.replaceChildren();
-    services.forEach((service, index) => list.append(makeServiceNode(service, index)));
+    services.forEach((service, index) => {
+      const row = makeServiceNode(service, index);
+      row.style.setProperty('--reveal-delay', (index % 3) * 55 + 'ms');
+      list.append(row);
+    });
+    const priceNote = local(requestConfig?.priceNote);
+    $('price-note').textContent = priceNote;
+    $('price-note').hidden = !priceNote;
     const guide = $('service-guide');
     const links = [...guide.querySelectorAll('a')];
     links.forEach(link => { link.hidden = !$(link.hash.slice(1)); });
@@ -224,12 +262,15 @@
     $('gallery-inspiration').hidden = gallery.length > 0;
     grid.hidden = gallery.length === 0;
     grid.classList.toggle('gallery-flex', gallery.length !== 5);
+    grid.classList.toggle('gallery-track', gallery.length > 3);
+    $('gallery-controls').hidden = gallery.length <= 3;
     grid.replaceChildren();
     gallery.forEach((itemData, index) => {
       const tile = document.createElement('button');
       tile.type = 'button';
       tile.className = 'gallery-item reveal ' + (index === 0 && gallery.length === 3 ? 'gallery-large' : 'gallery-small') + (index === 2 && gallery.length === 3 ? ' second-small' : '');
       tile.dataset.imageIndex = String(index);
+      tile.style.setProperty('--reveal-delay', (index % 3) * 65 + 'ms');
       const image = document.createElement('img');
       image.src = safeImageSource(itemData.src);
       image.alt = local(itemData.alt);
@@ -245,6 +286,147 @@
       tile.append(image, overlay);
       grid.append(tile);
     });
+    updateGalleryControls();
+  }
+
+  const galleryTrack = $('gallery-grid');
+  const galleryBack = $('gallery-back');
+  const galleryNext = $('gallery-next');
+  function updateGalleryControls() {
+    galleryBack.disabled = galleryTrack.scrollLeft <= 1;
+    galleryNext.disabled = galleryTrack.scrollLeft + galleryTrack.clientWidth >= galleryTrack.scrollWidth - 1;
+  }
+  function scrollGallery(direction) {
+    const tile = galleryTrack.firstElementChild;
+    if (!tile) return;
+    const gap = parseFloat(getComputedStyle(galleryTrack).columnGap) || 0;
+    galleryTrack.scrollBy({left: direction * (tile.offsetWidth + gap), behavior: motion.matches ? 'instant' : 'smooth'});
+  }
+  galleryBack.addEventListener('click', () => scrollGallery(-1));
+  galleryNext.addEventListener('click', () => scrollGallery(1));
+  galleryTrack.addEventListener('scroll', updateGalleryControls, { passive: true });
+  window.addEventListener('resize', updateGalleryControls);
+
+  function populateSelect(select, entries, label) {
+    const value = select.value;
+    const first = new Option(t('requestPlaceholder'), '');
+    select.replaceChildren(first, ...entries.map(item => new Option(local(item[label]), item.id)));
+    if (entries.some(item => item.id === value)) select.value = value;
+  }
+
+  function currentService() {
+    return config.services.find(service => service.id === requestService.value);
+  }
+
+  function updateServiceOptions() {
+    const service = currentService();
+    const variants = service?.variants || [];
+    populateSelect(requestVariant, variants, 'label');
+    requestVariant.required = variants.length > 0;
+    requestVariant.disabled = !requestVariant.required;
+    $('request-variant-label').hidden = requestVariant.disabled;
+    const removalIncluded = Boolean(service && service.id === requestConfig.standaloneRemovalService);
+    requestRemoval.required = !removalIncluded;
+    requestRemoval.disabled = removalIncluded;
+    $('request-removal-label').hidden = removalIncluded;
+  }
+
+  function renderBookingWorkflow() {
+    const policies = requestConfig?.policies || [];
+    $('booking-workflow').hidden = !hasRequest;
+    document.querySelectorAll('[data-guided-booking]').forEach(link => {
+      link.hidden = link.hash === '#policies' ? !policies.length : !hasRequest;
+    });
+    $('policies').hidden = !policies.length;
+    $('policy-list').replaceChildren(...policies.map((item, index) => {
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      const paragraph = document.createElement('p');
+      summary.textContent = local(item.title);
+      paragraph.textContent = local(item.text);
+      details.className = 'reveal';
+      details.style.setProperty('--reveal-delay', (index % 3) * 50 + 'ms');
+      details.append(summary, paragraph);
+      return details;
+    }));
+    if (!hasRequest) return;
+    $('booking-note').querySelector('[data-i18n="readPolicies"]').hidden = !policies.length;
+    $('booking-note-title').textContent = requestConfig.depositPercent
+      ? t('depositHeadline').replace('{percent}', requestConfig.depositPercent) : '';
+    $('booking-note').querySelector('[data-i18n="depositLabel"]').hidden = !requestConfig.depositPercent;
+    $('booking-note').querySelector('[data-i18n="depositHelp"]').hidden = !requestConfig.depositPercent;
+    populateSelect(requestService, config.services, 'title');
+    populateSelect(requestRemoval, requestConfig.removalOptions, 'label');
+    updateServiceOptions();
+    if (!requestError.hidden) requestError.textContent = t('requestError');
+  }
+
+  function openRequest(id) {
+    closeMenu();
+    if (id && requestService.value !== id) {
+      requestService.value = id;
+      requestVariant.value = '';
+      updateServiceOptions();
+    }
+    const target = id && requestVariant.required ? requestVariant : requestService;
+    target.focus({preventScroll: true});
+    $('booking-request').scrollIntoView({behavior: motion.matches ? 'instant' : 'smooth', block: 'center'});
+  }
+
+  requestService.addEventListener('change', () => {
+    requestVariant.value = '';
+    updateServiceOptions();
+  });
+  $('booking-request').addEventListener('change', event => event.target.removeAttribute('aria-invalid'));
+  $('booking-request').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!hasRequest) return;
+    const fields = [requestService, requestVariant, requestRemoval];
+    const invalid = fields.filter(field => !field.validity.valid);
+    fields.forEach(field => {
+      if (invalid.includes(field)) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+    });
+    requestError.hidden = !invalid.length;
+    if (invalid.length) {
+      requestError.textContent = t('requestError');
+      invalid[0].focus();
+      return;
+    }
+    const service = currentService();
+    const variant = service.variants?.find(item => item.id === requestVariant.value);
+    const removal = requestConfig.removalOptions.find(item => item.id === requestRemoval.value);
+    const availability = requestAvailability.value.trim();
+    const message = [
+      t('requestIntro'),
+      t('requestService') + ': ' + local(service.title),
+      variant && t('requestVariant') + ': ' + local(variant.label),
+      !requestRemoval.disabled && removal && t('requestRemoval') + ' ' + local(removal.label),
+      availability && t('requestAvailabilityMessage') + ': ' + availability,
+      requestConfig.depositPercent && t('requestDepositMessage')
+    ].filter(Boolean).join('\n');
+    const url = new URL(whatsappUrl);
+    url.searchParams.set('text', message);
+    window.location.assign(url.href);
+  });
+
+  function renderAftercare() {
+    const care = config.aftercare;
+    $('aftercare').hidden = !care;
+    $('aftercare-link').hidden = !care;
+    if (!care) return;
+    $('aftercare-intro').textContent = local(care.intro);
+    $('aftercare-extra-intro').textContent = local(care.extraIntro);
+    $('aftercare-reminder').textContent = local(care.reminder);
+    $('aftercare-reminder-box').hidden = !local(care.reminder);
+    $('aftercare-extra-card').hidden = !care.extra?.length;
+    for (const [id, tips] of [['aftercare-essential', care.essential], ['aftercare-extra', care.extra || []]]) {
+      $(id).replaceChildren(...tips.map(text => {
+        const item = document.createElement('li');
+        item.textContent = local(text);
+        return item;
+      }));
+    }
   }
 
   function renderHours() {
@@ -288,7 +470,7 @@
     const email = String(contact.email || '').trim();
     addContactLink(links, t('phoneLabel'), phone, phone ? 'tel:' + phone.replace(/[^\d+]/g, '') : '');
     addContactLink(links, t('emailLabel'), email, email ? 'mailto:' + email : '');
-    addContactLink(links, t('whatsappLabel'), contact.whatsappLabel || contact.whatsapp || '', whatsappUrl, true);
+    addContactLink(links, t('whatsappLabel'), local(contact.whatsappLabel) || contact.whatsapp || '', whatsappUrl, true);
     const floating = $('whatsapp-float');
     floating.hidden = !whatsappUrl;
     if (whatsappUrl) {
@@ -336,9 +518,15 @@
   function makeBookingAction(container, className, key) {
     container.replaceChildren();
     if (mode !== 'booking') return;
-    const action = document.createElement(bookingUrl && bookingMode === 'external' ? 'a' : 'button');
+    const isAgendaButton = container.id === 'manifesto-primary-action';
+    if (hasRequest && isAgendaButton && !bookingUrl) return;
+    const guided = hasRequest && !isAgendaButton;
+    const action = document.createElement(guided || (bookingUrl && bookingMode === 'external') ? 'a' : 'button');
     action.className = className;
-    if (bookingUrl && bookingMode === 'external') {
+    if (guided) {
+      action.href = '#booking';
+      action.addEventListener('click', () => closeMenu());
+    } else if (bookingUrl && bookingMode === 'external') {
       action.href = bookingUrl;
       action.target = '_blank';
       action.rel = 'noopener noreferrer';

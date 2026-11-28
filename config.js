@@ -22,8 +22,8 @@ window.VYB_CONFIG = {
     "numberLocale": "es-AR"
   },
   "brand": {
-    "logoImage": "",
-    "favicon": "assets/ap.svg",
+    "logoImage": "assets/logo-ap.webp",
+    "favicon": "assets/logo-ap.webp",
     "typography": "editorial",
     "colors": {
       "primary": "#ead3cb",
@@ -49,13 +49,58 @@ window.VYB_CONFIG = {
     }
   },
   "images": {
-    "hero": "",
+    "hero": "assets/verde-oliva.webp",
     "heroAlt": {
-      "es": "Manicura de A.P. Manicura",
-      "en": "Nail design by A.P. Manicura"
+      "es": "Manicura verde oliva de A.P. Manicura",
+      "en": "Olive green nails by A.P. Manicura"
     },
     "manifesto": "",
-    "gallery": []
+    "gallery": [
+      {
+        "src": "assets/nude-brillo.webp",
+        "alt": {
+          "es": "Manicura nude almendrada con acabado brillante",
+          "en": "Glossy nude almond nails"
+        },
+        "caption": {
+          "es": "Nude brillante",
+          "en": "Glossy nude"
+        }
+      },
+      {
+        "src": "assets/verde-oliva.webp",
+        "alt": {
+          "es": "Manicura verde oliva sobre uñas almendradas",
+          "en": "Olive green almond nails"
+        },
+        "caption": {
+          "es": "Verde oliva",
+          "en": "Olive green"
+        }
+      },
+      {
+        "src": "assets/diseno-detalle.webp",
+        "alt": {
+          "es": "Uñas con diseños variados, brillo y detalles gráficos",
+          "en": "Nails with mixed designs, shimmer and graphic details"
+        },
+        "caption": {
+          "es": "Diseños combinados",
+          "en": "Mixed nail art"
+        }
+      },
+      {
+        "src": "assets/press-on-oliva.webp",
+        "alt": {
+          "es": "Tips press-on verdes con adornos dorados",
+          "en": "Green press-on nails with gold accents"
+        },
+        "caption": {
+          "es": "Press-on con detalles dorados",
+          "en": "Press-ons with gold accents"
+        }
+      }
+    ]
   },
   "businessDetails": {
     "address": {
@@ -70,7 +115,10 @@ window.VYB_CONFIG = {
   },
   "contact": {
     "whatsapp": "5493471618957",
-    "whatsappLabel": "Consultar turno",
+    "whatsappLabel": {
+      "es": "Consultar turno",
+      "en": "Ask about an appointment"
+    },
     "socials": [
       {
         "label": "Instagram",
@@ -81,41 +129,251 @@ window.VYB_CONFIG = {
   },
   "booking": {
     "mode": "modal",
-    "url": ""
+    "url": "https://agostinac7ch.setmore.com/agostinapaganini",
+    "request": {
+      "depositPercent": 50,
+      "priceNote": {
+        "es": "Precios en pesos argentinos · Lista de julio de 2026. Consultá si siguen vigentes. Los diseños en 3D se cobran aparte.",
+        "en": "Prices in Argentine pesos · July 2026 price list. Ask if these rates still apply. 3D nail art is priced separately."
+      },
+      "removalOptions": [
+        {
+          "id": "sin",
+          "label": {
+            "es": "No necesito retirado",
+            "en": "I don’t need removal"
+          }
+        },
+        {
+          "id": "salon",
+          "label": {
+            "es": "Sí, de A.P. Manicura",
+            "en": "Yes, applied at A.P. Manicura"
+          }
+        },
+        {
+          "id": "otro",
+          "label": {
+            "es": "Sí, de otro salón",
+            "en": "Yes, applied at another salon"
+          }
+        },
+        {
+          "id": "duda",
+          "label": {
+            "es": "No estoy segura · envío una foto",
+            "en": "I’m not sure · I’ll send a photo"
+          }
+        }
+      ],
+      "standaloneRemovalService": "retirado",
+      "policies": [
+        {
+          "title": {
+            "es": "Llegadas tarde",
+            "en": "Late arrivals"
+          },
+          "text": {
+            "es": "La tolerancia es de 10 minutos. Pasado ese tiempo no se realiza el servicio y se pierde la seña.",
+            "en": "There is a 10-minute grace period. After that, the appointment cannot go ahead and the deposit is forfeited."
+          }
+        },
+        {
+          "title": {
+            "es": "Cancelaciones y reprogramación",
+            "en": "Cancellations and rescheduling"
+          },
+          "text": {
+            "es": "Para cancelar, avisá con al menos 6 horas de anticipación. Los casos particulares se pueden conversar. Para reprogramar sin perder la seña, avisá con al menos 3 horas. Se puede reprogramar una sola vez. Si volvés a cambiar el turno, se pierde la seña.",
+            "en": "Please give at least 6 hours’ notice to cancel. Individual circumstances can be discussed. To reschedule and keep your deposit, give at least 3 hours’ notice. You can reschedule once. A second change forfeits the deposit."
+          }
+        },
+        {
+          "title": {
+            "es": "Garantía del servicio",
+            "en": "Service guarantee"
+          },
+          "text": {
+            "es": "Tenés 4 días de garantía desde el día del turno. Cubre arreglos cuando el problema no se debe a falta de cuidado, por ejemplo, arrancar, cortar o morder las uñas, o usarlas como herramientas.",
+            "en": "Repairs are covered for 4 days from the appointment date, except when damage is due to aftercare, such as picking, cutting, biting or using your nails as tools."
+          }
+        },
+        {
+          "title": {
+            "es": "Acompañantes y mantenimiento",
+            "en": "Guests and fill-ins"
+          },
+          "text": {
+            "es": "No se aceptan acompañantes, salvo menores. No se realizan rellenos ni mantenimiento sobre trabajos propios o de otros salones.",
+            "en": "Guests are welcome only if they are minors. Fill-ins or maintenance are not offered on sets applied here or at other salons."
+          }
+        }
+      ]
+    }
   },
   "services": [
     {
-      "id": "manicura",
+      "id": "semipermanente",
       "title": {
-        "es": "Manicura",
-        "en": "Manicure"
+        "es": "Esmaltado semipermanente",
+        "en": "Gel polish"
       },
       "description": {
-        "es": "Una puesta a punto para tus uñas, con un acabado que vaya con vos.",
-        "en": "A refresh for your nails, with a finish that feels like you."
-      }
+        "es": "Color o diseño sobre tu uña natural, con base y sellado.",
+        "en": "Color or nail art on your natural nails, with a base coat and top coat."
+      },
+      "currency": "ARS",
+      "variants": [
+        {
+          "id": "liso",
+          "label": {
+            "es": "Liso",
+            "en": "Solid color"
+          },
+          "price": 19000
+        },
+        {
+          "id": "diseno",
+          "label": {
+            "es": "Diseño",
+            "en": "Nail art"
+          },
+          "price": 21000
+        }
+      ]
     },
     {
-      "id": "polygel",
+      "id": "kapping",
       "title": {
-        "es": "Polygel",
-        "en": "Polygel"
+        "es": "Kapping gel / nivelación",
+        "en": "Builder gel overlay"
       },
       "description": {
-        "es": "Forma y largo según el estilo que quieras llevar.",
-        "en": "Shape and length tailored to the look you want."
-      }
+        "es": "Refuerza y nivela la uña natural.",
+        "en": "Strengthens and evens out your natural nails."
+      },
+      "currency": "ARS",
+      "variants": [
+        {
+          "id": "liso-francesitas",
+          "label": {
+            "es": "Liso o francesitas",
+            "en": "Solid color or French tips"
+          },
+          "price": 22000
+        },
+        {
+          "id": "diseno",
+          "label": {
+            "es": "Diseño",
+            "en": "Nail art"
+          },
+          "price": 25000
+        }
+      ]
     },
     {
-      "id": "nail-art",
+      "id": "soft-gel",
       "title": {
-        "es": "Diseño de uñas",
-        "en": "Nail art"
+        "es": "Extensión soft gel",
+        "en": "Soft gel extensions"
       },
       "description": {
-        "es": "De los tonos neutros a los brillos y detalles gráficos. Podés traer tu inspiración.",
-        "en": "From neutral tones to shimmer and graphic details. Bring your inspiration."
-      }
+        "es": "Alargá tus uñas con tips de gel y elegí el acabado.",
+        "en": "Add length with soft gel tips and choose your finish."
+      },
+      "currency": "ARS",
+      "variants": [
+        {
+          "id": "liso-francesitas",
+          "label": {
+            "es": "Liso o francesitas",
+            "en": "Solid color or French tips"
+          },
+          "price": 25000
+        },
+        {
+          "id": "diseno",
+          "label": {
+            "es": "Diseño",
+            "en": "Nail art"
+          },
+          "price": 27000
+        }
+      ]
+    },
+    {
+      "id": "press-on",
+      "title": {
+        "es": "Press-on nails",
+        "en": "Press-on nails"
+      },
+      "description": {
+        "es": "Tips personalizados en forma, largo y diseño, con kit de aplicación.",
+        "en": "Custom tips in your chosen shape, length and design, with an application kit."
+      },
+      "currency": "ARS",
+      "variants": [
+        {
+          "id": "liso-francesitas",
+          "label": {
+            "es": "Liso o francesitas",
+            "en": "Solid color or French tips"
+          },
+          "price": 16000
+        },
+        {
+          "id": "diseno",
+          "label": {
+            "es": "Diseño",
+            "en": "Nail art"
+          },
+          "price": 19000
+        }
+      ]
+    },
+    {
+      "id": "spa",
+      "title": {
+        "es": "Spa de manos",
+        "en": "Hand spa"
+      },
+      "description": {
+        "es": "Exfoliación, mascarilla e hidratación para manos y cutículas.",
+        "en": "Exfoliation, a mask and hydration for hands and cuticles."
+      },
+      "currency": "ARS",
+      "variants": []
+    },
+    {
+      "id": "retirado",
+      "title": {
+        "es": "Retirado",
+        "en": "Removal"
+      },
+      "description": {
+        "es": "Al volver para hacerte otro servicio, el retirado no se cobra.",
+        "en": "Removal is free when you return for another service."
+      },
+      "currency": "ARS",
+      "variants": [
+        {
+          "id": "salon",
+          "label": {
+            "es": "Trabajo del salón",
+            "en": "Applied at A.P. Manicura"
+          },
+          "price": 3000
+        },
+        {
+          "id": "otro",
+          "label": {
+            "es": "Trabajo de otro salón",
+            "en": "Applied at another salon"
+          },
+          "price": 6000
+        }
+      ]
     }
   ],
   "serviceDisplay": {
@@ -128,7 +386,7 @@ window.VYB_CONFIG = {
       "navLabel": "Primary navigation",
       "navAbout": "The studio",
       "navServices": "Services",
-      "navGallery": "Styles",
+      "navGallery": "Inspiration",
       "navVisit": "Contact",
       "bookNow": "Book an appointment",
       "exploreServices": "View services",
@@ -146,7 +404,7 @@ window.VYB_CONFIG = {
       "bookingInvalidUrl": "Online booking is unavailable. You can still contact us on WhatsApp.",
       "bookingModalEyebrow": "ONLINE BOOKING",
       "bookingModalTitle": "Book an appointment",
-      "bookingModalHelp": "Choose a service and an available time to complete your booking on Setmore.",
+      "bookingModalHelp": "Choose a service and time if available. If your service is not listed or you need to arrange removal or a deposit, contact Agos on WhatsApp.",
       "bookingOpenExternal": "If the calendar does not load, open Setmore in a new tab",
       "bookingModalClose": "Close booking window",
       "galleryClose": "Close image",
@@ -162,7 +420,7 @@ window.VYB_CONFIG = {
       "heroLine1": "Your nails,",
       "heroLine2": "your signature.",
       "heroLine3": "A little detail. All you.",
-      "heroDescription": "From soft nudes to shimmering reds. Find a look that feels like you and arrange your appointment with Agos.",
+      "heroDescription": "Nail care with Agos in Barrio Martín. Find inspiration, choose your service and arrange your appointment.",
       "heroBooking": "Book an appointment",
       "heroBasic": "CONTACT US",
       "heroBottomLeft": "THE ART IS IN THE DETAILS",
@@ -170,12 +428,12 @@ window.VYB_CONFIG = {
       "servicesEyebrow": "SERVICES",
       "servicesTitleFirst": "Find your",
       "servicesTitleEm": "manicure.",
-      "servicesCaption": "Ask about your design, how long it takes and how much it costs.",
+      "servicesCaption": "Find your service and finish. Tap an option to add it to your appointment request.",
       "samplePrices": "Illustrative prices in USD and estimated durations. This website does not sync its service list or prices with Setmore.",
       "galleryEyebrow": "INSPIRATION",
       "galleryTitleFirst": "Ideas for",
       "galleryTitleEm": "your next visit.",
-      "galleryNote": "Colors and finishes to inspire your next set.",
+      "galleryNote": "Swipe for more ideas. Tap any photo for a closer look.",
       "introEyebrow": "THE STUDIO",
       "introTitleFirst": "Nail care",
       "introTitleSecond": "The details",
@@ -189,14 +447,14 @@ window.VYB_CONFIG = {
       "manifestoEyebrow": "MAKE IT YOUR MOMENT",
       "manifestoTitleFirst": "A fresh set.",
       "manifestoTitleEm": "A fresh feeling.",
-      "manifestoBooking": "Check availability",
+      "manifestoBooking": "Open online calendar",
       "manifestoBasic": "CONTACT US",
       "storyPhotoNote": "A.P. Manicura studio",
       "bookingEyebrow": "APPOINTMENTS",
       "bookingTitleFirst": "Make time",
       "bookingTitleEm": "for yourself.",
-      "bookingDescription": "Choose the service you’re interested in and arrange your visit.",
-      "bookingDemoNote": "Appointments are currently arranged on WhatsApp.",
+      "bookingDescription": "Choose a service, tell Agos if you need removal and share the times that work for you.",
+      "bookingDemoNote": "Arrange your appointment on WhatsApp. Agos will confirm the time and send deposit instructions.",
       "stepOneTitle": "Choose your service",
       "stepOneBody": "Explore the menu here, then choose from the services available in Setmore.",
       "stepTwoTitle": "Find your moment",
@@ -223,23 +481,52 @@ window.VYB_CONFIG = {
       "finishChoiceWine": "Burgundy",
       "finishChoiceChrome": "Chrome",
       "guideTitle": "Find your manicure",
-      "guideNatural": "I want a natural look",
-      "guideLength": "I want extra length",
-      "guideDesign": "I want a design",
+      "guideNatural": "For natural nails",
+      "guideLength": "To add length",
+      "guideDesign": "Ideas for your design",
       "faqTitle": "Before your appointment",
-      "faqPhotoQuestion": "Can I bring a reference photo?",
-      "faqPhotoAnswer": "Yes. You can also send it on WhatsApp when you get in touch to discuss your design.",
+      "faqPhotoQuestion": "Can I send a photo?",
+      "faqPhotoAnswer": "Yes. Send Agos a current photo of your nails on WhatsApp. You can also send a reference for a design you like.",
       "faqRemovalQuestion": "What if I already have product on my nails?",
-      "faqRemovalAnswer": "Mention it when you get in touch and say which product you have, if you know. The studio can tell you whether it needs to be removed.",
-      "faqPriceQuestion": "How much does it cost and how long does it take?",
-      "faqPriceAnswer": "Send a WhatsApp message with the service you’re interested in and a reference photo if you have one."
+      "faqRemovalAnswer": "Select removal and let us know where the product was applied. Send a photo if you’re unsure.",
+      "faqPriceQuestion": "How do I secure my appointment?",
+      "faqPriceAnswer": "A 50% deposit secures your appointment. Agos will share payment instructions on WhatsApp.",
+      "navBooking": "Appointments",
+      "navPolicies": "Policies",
+      "requestTitle": "Prepare your request",
+      "requestService": "Service",
+      "requestVariant": "Finish or option",
+      "requestRemoval": "Do you need removal?",
+      "requestAvailability": "Preferred days or times (optional)",
+      "requestPlaceholder": "Choose an option",
+      "requestSend": "Continue to WhatsApp",
+      "requestHelp": "Review and send the message in WhatsApp. The studio will confirm your appointment.",
+      "requestError": "Select a service and fill in the required options.",
+      "requestIntro": "Hi! I’d like to ask about an appointment.",
+      "requestAvailabilityMessage": "Availability",
+      "requestDepositMessage": "Could you tell me how to pay the deposit?",
+      "depositLabel": "DEPOSIT TO SECURE YOUR APPOINTMENT",
+      "depositHeadline": "{percent}% of the service price",
+      "depositHelp": "Agos will share payment instructions on WhatsApp and confirm the appointment once the deposit is received.",
+      "requestPhoto": "Send a current photo of your nails on WhatsApp. If you have a design in mind, you can send a reference as well.",
+      "readPolicies": "Read the studio policies",
+      "policiesEyebrow": "BEFORE YOU BOOK",
+      "policiesTitle": "Studio policies",
+      "priceOnRequest": "Ask for pricing",
+      "galleryBack": "View previous photos",
+      "galleryNext": "View more photos",
+      "aftercareNav": "Nail care",
+      "aftercareTitle": "How to care for your nails",
+      "aftercareEssential": "After your appointment",
+      "aftercareExtra": "Extra care (optional)",
+      "aftercareReminder": "A quick reminder"
     },
     "es": {
       "skip": "Saltar al contenido",
       "navLabel": "Navegación principal",
       "navAbout": "El estudio",
       "navServices": "Servicios",
-      "navGallery": "Estilos",
+      "navGallery": "Inspo",
       "navVisit": "Contacto",
       "bookNow": "Reservar turno",
       "exploreServices": "Ver servicios",
@@ -257,7 +544,7 @@ window.VYB_CONFIG = {
       "bookingInvalidUrl": "La agenda online no está disponible. Podés consultar por WhatsApp.",
       "bookingModalEyebrow": "AGENDA ONLINE",
       "bookingModalTitle": "Reservá tu turno",
-      "bookingModalHelp": "Elegí un servicio y un horario disponible para completar la reserva en Setmore.",
+      "bookingModalHelp": "Elegí un servicio y un horario si están disponibles. Si tu servicio no aparece o necesitás coordinar el retirado o la seña, escribile a Agos por WhatsApp.",
       "bookingOpenExternal": "Si el calendario no carga, abrí Setmore en una pestaña nueva",
       "bookingModalClose": "Cerrar ventana de reservas",
       "galleryClose": "Cerrar imagen",
@@ -273,7 +560,7 @@ window.VYB_CONFIG = {
       "heroLine1": "Tus uñas,",
       "heroLine2": "tu sello.",
       "heroLine3": "Un pequeño detalle. Muy vos.",
-      "heroDescription": "De un nude delicado a un rojo con brillo. Elegí el estilo que va con vos y coordiná tu turno con Agos.",
+      "heroDescription": "Manicura con Agos en Barrio Martín. Encontrá ideas para tus uñas, elegí el servicio y coordiná tu turno.",
       "heroBooking": "Reservar turno",
       "heroBasic": "CONTACTANOS",
       "heroBottomLeft": "EL ARTE ESTÁ EN LOS DETALLES",
@@ -281,12 +568,12 @@ window.VYB_CONFIG = {
       "servicesEyebrow": "SERVICIOS",
       "servicesTitleFirst": "Elegí tu",
       "servicesTitleEm": "manicura.",
-      "servicesCaption": "Consultá por el diseño que tenés en mente, la duración y el precio.",
+      "servicesCaption": "Buscá el servicio y el acabado que más te gusten. Tocá una opción para llevarla al pedido de turno.",
       "samplePrices": "Precios ilustrativos en USD y duraciones estimadas. Esta web no sincroniza servicios ni precios con Setmore.",
       "galleryEyebrow": "INSPIRACIÓN",
       "galleryTitleFirst": "Ideas para",
       "galleryTitleEm": "tu próximo turno.",
-      "galleryNote": "Tonos y terminaciones para inspirarte.",
+      "galleryNote": "Deslizá para ver más ideas. Tocá cualquier foto para verla de cerca.",
       "introEyebrow": "EL ESTUDIO",
       "introTitleFirst": "Manicura",
       "introTitleSecond": "Después,",
@@ -300,14 +587,14 @@ window.VYB_CONFIG = {
       "manifestoEyebrow": "HACÉ TUYO ESTE MOMENTO",
       "manifestoTitleFirst": "Un nuevo diseño.",
       "manifestoTitleEm": "Una nueva sensación.",
-      "manifestoBooking": "Ver turnos disponibles",
+      "manifestoBooking": "Abrir agenda online",
       "manifestoBasic": "CONTACTANOS",
       "storyPhotoNote": "Espacio de A.P. Manicura",
       "bookingEyebrow": "TURNOS",
       "bookingTitleFirst": "Un rato",
       "bookingTitleEm": "para vos.",
-      "bookingDescription": "Elegí el servicio que te interesa y coordiná tu visita.",
-      "bookingDemoNote": "Por ahora, los turnos se coordinan por WhatsApp.",
+      "bookingDescription": "Elegí el servicio, indicá si necesitás retirado y contale a Agos qué horarios te quedan bien.",
+      "bookingDemoNote": "Coordiná por WhatsApp. Agos te confirma el horario y te indica cómo abonar la seña.",
       "stepOneTitle": "Elegí tu servicio",
       "stepOneBody": "Explorá la propuesta aquí y elegí entre los servicios disponibles dentro de Setmore.",
       "stepTwoTitle": "Encontrá tu momento",
@@ -334,16 +621,119 @@ window.VYB_CONFIG = {
       "finishChoiceWine": "Bordó",
       "finishChoiceChrome": "Cromado",
       "guideTitle": "Encontrá tu manicura",
-      "guideNatural": "Quiero algo natural",
-      "guideLength": "Quiero sumar largo",
-      "guideDesign": "Quiero un diseño",
+      "guideNatural": "Para uñas naturales",
+      "guideLength": "Para sumar largo",
+      "guideDesign": "Ideas para tu diseño",
       "faqTitle": "Antes de tu turno",
-      "faqPhotoQuestion": "¿Puedo llevar una foto de referencia?",
-      "faqPhotoAnswer": "Sí. También podés mandarla por WhatsApp al consultar por tu turno para conversar sobre el diseño.",
-      "faqRemovalQuestion": "¿Qué hago si ya tengo producto en las uñas?",
-      "faqRemovalAnswer": "Avisá al consultar por tu turno y contá qué producto tenés, si lo sabés. Así pueden decirte si hace falta un retiro.",
-      "faqPriceQuestion": "¿Dónde consulto el precio y la duración?",
-      "faqPriceAnswer": "Escribí por WhatsApp con el servicio que te interesa y, si tenés, una foto de referencia."
+      "faqPhotoQuestion": "¿Puedo mandar una foto?",
+      "faqPhotoAnswer": "Sí. Mandale a Agos por WhatsApp una foto actual de tus uñas. Si tenés un diseño que te guste, podés mandarle esa referencia también.",
+      "faqRemovalQuestion": "¿Y si ya tengo producto en las uñas?",
+      "faqRemovalAnswer": "Marcá que necesitás retirado e indicá quién hizo el trabajo. Si tenés dudas, mandá una foto.",
+      "faqPriceQuestion": "¿Cómo se guarda mi turno?",
+      "faqPriceAnswer": "El turno se guarda abonando el 50% del servicio. Agos te indica por WhatsApp cómo pagarlo.",
+      "navBooking": "Turnos",
+      "navPolicies": "Políticas",
+      "requestTitle": "Prepará tu consulta",
+      "requestService": "Servicio",
+      "requestVariant": "Acabado u opción",
+      "requestRemoval": "¿Necesitás retirado?",
+      "requestAvailability": "Días u horarios que te sirven (opcional)",
+      "requestPlaceholder": "Seleccioná una opción",
+      "requestSend": "Continuar en WhatsApp",
+      "requestHelp": "Revisá el mensaje y envialo desde WhatsApp. El turno queda sujeto a confirmación del salón.",
+      "requestError": "Elegí el servicio y completá las opciones indicadas.",
+      "requestIntro": "¡Hola! Quiero consultar por un turno.",
+      "requestAvailabilityMessage": "Disponibilidad",
+      "requestDepositMessage": "¿Me indicás cómo abonar la seña?",
+      "depositLabel": "SEÑA PARA GUARDAR EL TURNO",
+      "depositHeadline": "{percent}% del servicio",
+      "depositHelp": "Agos te indica por WhatsApp el medio de pago y confirma el turno al recibir la seña.",
+      "requestPhoto": "Mandá una foto actual de tus uñas por WhatsApp. Si tenés una idea de diseño, podés enviar esa referencia también.",
+      "readPolicies": "Leer las políticas del salón",
+      "policiesEyebrow": "ANTES DE RESERVAR",
+      "policiesTitle": "Políticas del salón",
+      "priceOnRequest": "Consultar precio",
+      "galleryBack": "Ver fotos anteriores",
+      "galleryNext": "Ver más fotos",
+      "aftercareNav": "Cuidados",
+      "aftercareTitle": "Cuidados de tus uñas",
+      "aftercareEssential": "Después del turno",
+      "aftercareExtra": "Cuidados extra (opcionales)",
+      "aftercareReminder": "Un recordatorio"
+    }
+  },
+  "aftercare": {
+    "intro": {
+      "es": "Para cuidar tu servicio y evitar roturas o desprendimientos, seguí estas recomendaciones.",
+      "en": "Help prevent breakage or lifting and keep your nails looking their best with these tips."
+    },
+    "essential": [
+      {
+        "es": "No uses las uñas para abrir latas, raspar, despegar etiquetas ni hacer fuerza.",
+        "en": "Avoid using your nails to open cans, scrape, peel labels or apply pressure."
+      },
+      {
+        "es": "Evitá golpes y enganches, especialmente si llevás uñas largas.",
+        "en": "Avoid bumps and snags, especially if you wear long nails."
+      },
+      {
+        "es": "Si el producto empieza a levantarse, no lo arranques, muerdas ni tires de él.",
+        "en": "If the product starts to lift, avoid picking, biting or pulling it off."
+      },
+      {
+        "es": "No cortes ni limes el producto por tu cuenta.",
+        "en": "Avoid cutting or filing the product yourself."
+      },
+      {
+        "es": "Usá guantes para lavar los platos, limpiar o manipular productos químicos.",
+        "en": "Wear gloves when washing dishes, cleaning or handling chemicals."
+      },
+      {
+        "es": "Secá bien tus manos y uñas después de lavarlas.",
+        "en": "Dry your hands and nails thoroughly after washing."
+      },
+      {
+        "es": "Respetá los plazos recomendados de mantenimiento o renovación, aunque el servicio todavía se vea bien.",
+        "en": "Follow the recommended timing for upkeep or a new set, even if your nails still look good."
+      },
+      {
+        "es": "Si se rompe o se desprende una uña, no intentes pegarla ni repararla en casa.",
+        "en": "If a nail breaks or comes off, avoid gluing or repairing it at home."
+      },
+      {
+        "es": "Si sentís dolor, ardor, picazón o notás inflamación, avisame y consultá con un profesional de salud.",
+        "en": "If you notice pain, burning, itching or swelling, let me know and speak with a healthcare professional."
+      }
+    ],
+    "extraIntro": {
+      "es": "Pequeños hábitos para darles un cuidado extra a tus manos y uñas naturales.",
+      "en": "Simple habits for giving your hands and natural nails a little extra care."
+    },
+    "extra": [
+      {
+        "es": "Aplicá aceite de cutículas para mantener la zona hidratada.",
+        "en": "Apply cuticle oil to keep the area moisturized."
+      },
+      {
+        "es": "Usá crema de manos a diario.",
+        "en": "Use hand cream daily."
+      },
+      {
+        "es": "Hidratá la piel alrededor de las uñas.",
+        "en": "Moisturize the skin around your nails."
+      },
+      {
+        "es": "Evitá morderte las uñas y arrancarte los padrastros.",
+        "en": "Avoid biting your nails or pulling hangnails."
+      },
+      {
+        "es": "Mantené una alimentación variada y equilibrada.",
+        "en": "Eat a varied, balanced diet."
+      }
+    ],
+    "reminder": {
+      "es": "El producto no hace que tus uñas sean indestructibles. La duración del servicio también depende de tus hábitos y cuidados diarios.",
+      "en": "Nail products can still break or lift. How long your manicure lasts also depends on your daily habits and care."
     }
   },
   "template": {

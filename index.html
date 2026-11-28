@@ -8,14 +8,14 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="A.P. Manicura | Uñas y turnos en Rosario">
   <meta property="og:description" content="A.P. Manicura en Barrio Martín, Rosario. Descubrí la propuesta de Agos y coordiná tu próximo turno.">
-  <link rel="icon" href="assets/ap.svg">
+  <link rel="icon" href="assets/logo-ap.webp">
   <title>A.P. Manicura | Uñas y turnos en Rosario</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script src="config.js?v=4" defer></script>
-  <script src="app.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="config.js?v=6" defer></script>
+  <script src="app.js?v=6" defer></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
@@ -26,6 +26,8 @@
     <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
       <a href="#services" data-i18n="navServices"></a>
       <a href="#gallery" data-i18n="navGallery"></a>
+      <a href="#booking" data-i18n="navBooking" data-guided-booking hidden></a>
+      <a href="#policies" data-i18n="navPolicies" data-guided-booking hidden></a>
       <a href="#visit" data-i18n="navVisit"></a>
     </nav>
     <div class="header-actions">
@@ -47,7 +49,7 @@
         <div class="hero-actions"><div id="hero-primary-action"></div><a class="text-link" href="#services" data-i18n="exploreServices"></a></div>
       </div>
       <div class="hero-art reveal" id="hero-art">
-        <div class="hero-image" id="hero-image" role="img" aria-label=""></div>
+        <div class="hero-image" id="hero-image"><img src="assets/verde-oliva.webp" alt="Manicura verde oliva de A.P. Manicura" fetchpriority="high"></div>
         <div class="editorial-art" id="editorial-art">
           <div class="art-inner" aria-hidden="true">
             <span class="art-monogram">AP</span>
@@ -73,11 +75,12 @@
         <h2 class="display-title" id="services-title"><span data-i18n="servicesTitleFirst"></span> <em data-i18n="servicesTitleEm"></em></h2>
         <p class="section-caption" data-i18n="servicesCaption"></p>
         <p class="sample-note" id="sample-price-note" data-i18n="samplePrices"></p>
+        <p class="sample-note" id="price-note" hidden></p>
         <nav class="service-guide" id="service-guide" aria-labelledby="service-guide-title">
           <h3 id="service-guide-title" data-i18n="guideTitle"></h3>
-          <a href="#service-manicura" data-i18n="guideNatural"></a>
-          <a href="#service-polygel" data-i18n="guideLength"></a>
-          <a href="#service-nail-art" data-i18n="guideDesign"></a>
+          <a href="#service-semipermanente" data-i18n="guideNatural"></a>
+          <a href="#service-soft-gel" data-i18n="guideLength"></a>
+          <a href="#gallery" data-i18n="guideDesign"></a>
         </nav>
       </div>
       <div class="service-list" id="service-list"></div>
@@ -93,8 +96,12 @@
         </div>
         <p class="section-caption" data-i18n="galleryNote"></p>
       </div>
-      <div class="gallery-palette" id="gallery-palette" hidden></div>
+      <div class="gallery-controls" id="gallery-controls" hidden>
+        <button id="gallery-back" type="button" aria-controls="gallery-grid"><span aria-hidden="true">←</span><span class="visually-hidden" data-i18n="galleryBack"></span></button>
+        <button id="gallery-next" type="button" aria-controls="gallery-grid"><span aria-hidden="true">→</span><span class="visually-hidden" data-i18n="galleryNext"></span></button>
+      </div>
       <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="gallery-palette" id="gallery-palette" hidden></div>
       <div id="gallery-inspiration" class="inspiration-grid reveal">
         <figure><span class="finish finish-nude" aria-hidden="true"></span><figcaption data-i18n="finishNude"></figcaption></figure>
         <figure><span class="finish finish-wine" aria-hidden="true"></span><figcaption data-i18n="finishWine"></figcaption></figure>
@@ -115,13 +122,43 @@
   </section>
 
   <section class="booking-section section-pad" id="booking" data-header-theme="light" aria-labelledby="booking-title">
-    <div class="container booking-inner reveal">
+    <div class="container booking-inner">
+      <div class="booking-intro reveal">
       <p class="eyebrow" data-i18n="bookingEyebrow"></p>
       <h2 class="display-title" id="booking-title"><span data-i18n="bookingTitleFirst"></span> <em data-i18n="bookingTitleEm"></em></h2>
       <p class="section-caption" data-i18n="bookingDescription"></p>
+      </div>
       <div id="manifesto-primary-action"></div>
-      <small data-booking-unconfigured data-i18n="bookingDemoNote"></small>
+      
+      <div class="booking-workflow" id="booking-workflow" hidden>
+        <form id="booking-request" class="booking-request reveal" aria-labelledby="request-title" novalidate>
+          <h3 id="request-title" data-i18n="requestTitle"></h3>
+          <div class="request-fields">
+            <label><span data-i18n="requestService"></span><select id="request-service" required></select></label>
+            <label id="request-variant-label" hidden><span data-i18n="requestVariant"></span><select id="request-variant"></select></label>
+            <label id="request-removal-label"><span data-i18n="requestRemoval"></span><select id="request-removal" required></select></label>
+            <label id="request-availability-label"><span data-i18n="requestAvailability"></span><input id="request-availability" maxlength="160" type="text"></label>
+          </div>
+          <p class="request-error" id="request-error" role="alert" hidden></p>
+          <button class="button button-gold" type="submit" data-i18n="requestSend"></button>
+          <p class="request-help" data-i18n="requestHelp"></p>
+        </form>
+        <aside id="booking-note" class="booking-note reveal" aria-labelledby="booking-note-title">
+          <p class="eyebrow" data-i18n="depositLabel"></p>
+          <strong id="booking-note-title"></strong>
+          <p data-i18n="depositHelp"></p>
+          <p data-i18n="requestPhoto"></p>
+          <a class="text-link" href="#policies" data-i18n="readPolicies"></a>
+        </aside>
+      </div>
       <p class="booking-status" id="booking-status" role="status" tabindex="-1" hidden></p>
+    </div>
+  </section>
+
+  <section class="faq section-pad policies" id="policies" data-header-theme="light" aria-labelledby="policies-title" hidden>
+    <div class="container section-grid">
+      <div class="reveal"><p class="eyebrow" data-i18n="policiesEyebrow"></p><h2 class="display-title" id="policies-title" data-i18n="policiesTitle"></h2></div>
+      <div class="faq-list" id="policy-list"></div>
     </div>
   </section>
 
@@ -150,13 +187,36 @@
       </div>
     </div>
   </section>
+  <section class="aftercare section-pad" id="aftercare" data-header-theme="light" aria-labelledby="aftercare-title" hidden>
+    <div class="container">
+      <div class="section-heading reveal">
+        <h2 class="display-title" id="aftercare-title" data-i18n="aftercareTitle"></h2>
+        <p class="section-caption" id="aftercare-intro"></p>
+      </div>
+      <div class="aftercare-grid">
+        <div class="aftercare-card reveal">
+          <h3 data-i18n="aftercareEssential"></h3>
+          <ul id="aftercare-essential"></ul>
+        </div>
+        <div class="aftercare-card aftercare-extra reveal" id="aftercare-extra-card">
+          <h3 data-i18n="aftercareExtra"></h3>
+          <p id="aftercare-extra-intro"></p>
+          <ul id="aftercare-extra"></ul>
+        </div>
+      </div>
+      <div class="aftercare-reminder reveal" id="aftercare-reminder-box">
+        <strong data-i18n="aftercareReminder"></strong>
+        <p id="aftercare-reminder"></p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer" data-header-theme="dark">
   <div class="container">
     <div class="footer-top">
       <a class="footer-brand" href="#top" data-business-name></a>
-      <div class="footer-right"><a href="#services" data-i18n="navServices"></a><a href="#gallery" data-i18n="navGallery"></a><a href="#visit" data-i18n="navVisit"></a></div>
+      <div class="footer-right"><a href="#services" data-i18n="navServices"></a><a href="#gallery" data-i18n="navGallery"></a><a href="#visit" data-i18n="navVisit"></a><a href="#aftercare" id="aftercare-link" data-i18n="aftercareNav" hidden></a></div>
       <div id="footer-contact-block" hidden><p class="mini-label" data-i18n="footerContactLabel"></p><div id="footer-contact-links"></div></div>
     </div>
     <div class="footer-bottom"><span>© <span data-copyright-year></span> <span data-business-name></span></span><span id="footer-demo-label" data-business-demo hidden></span><a href="#top" data-i18n="backTop"></a></div>
