@@ -135,8 +135,12 @@ window.VYB_CONFIG = {
     "request": {
       "depositPercent": 50,
       "priceNote": {
-        "es": "Precios en pesos argentinos · Lista valores 2026, preguntar si siguen vigentes. Los diseños en 3D se cobran aparte.",
-        "en": "Prices in Argentine pesos · 2026 price list. Please check if prices are still current. 3D nail art is priced separately."
+        "es": "Precios en pesos argentinos · Lista valores 2026, preguntar si siguen vigentes.",
+        "en": "Prices in Argentine pesos · 2026 price list. Please check if prices are still current."
+      },
+      "priceExtraNote": {
+        "es": "Los diseños en 3D se cobran aparte.",
+        "en": "3D nail art is priced separately."
       },
       "removalOptions": [
         {
@@ -482,10 +486,6 @@ window.VYB_CONFIG = {
       "finishChoiceNude": "Soft nude",
       "finishChoiceWine": "Burgundy",
       "finishChoiceChrome": "Chrome",
-      "guideTitle": "Find your manicure",
-      "guideNatural": "For natural nails",
-      "guideLength": "To add length",
-      "guideDesign": "Ideas for your design",
       "faqTitle": "Before your appointment",
       "faqPhotoQuestion": "Can I send a photo?",
       "faqPhotoAnswer": "Yes. Send Agos a current photo of your nails on WhatsApp. You can also send a reference for a design you like.",
@@ -623,10 +623,6 @@ window.VYB_CONFIG = {
       "finishChoiceNude": "Nude suave",
       "finishChoiceWine": "Bordó",
       "finishChoiceChrome": "Cromado",
-      "guideTitle": "Encontrá tu manicura",
-      "guideNatural": "Para uñas naturales",
-      "guideLength": "Para sumar largo",
-      "guideDesign": "Ideas para tu diseño",
       "faqTitle": "Antes de tu turno",
       "faqPhotoQuestion": "¿Puedo mandar una foto?",
       "faqPhotoAnswer": "Sí. Mandale a Agos por WhatsApp una foto actual de tus uñas. Si tenés un diseño que te guste, podés mandarle esa referencia también.",

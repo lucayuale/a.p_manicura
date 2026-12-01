@@ -252,10 +252,17 @@
     const priceNote = local(requestConfig?.priceNote);
     $('price-note').textContent = priceNote;
     $('price-note').hidden = !priceNote;
+    const extraNote = local(requestConfig?.priceExtraNote);
+    $('price-extra-note').textContent = extraNote;
+    $('price-extra-note').hidden = !extraNote;
     const guide = $('service-guide');
-    const links = [...guide.querySelectorAll('a')];
-    links.forEach(link => { link.hidden = !$(link.hash.slice(1)); });
-    guide.hidden = links.every(link => link.hidden);
+    guide.replaceChildren(...services.map(service => {
+      const link = document.createElement('a');
+      link.href = '#service-' + service.id;
+      link.textContent = local(service.title);
+      return link;
+    }));
+    guide.hidden = services.length === 0;
   }
 
   function renderGallery() {
