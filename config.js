@@ -46,7 +46,8 @@ window.VYB_CONFIG = {
       "textMutedOnLight": "#685b60",
       "cardBackground": "#382a30",
       "cardBorder": "#6b545e"
-    }
+    },
+    "compactHeroTitle": true
   },
   "images": {
     "hero": "assets/verde-oliva.webp",
@@ -100,7 +101,8 @@ window.VYB_CONFIG = {
           "en": "Press-ons with gold accents"
         }
       }
-    ]
+    ],
+    "showGalleryCaptions": false
   },
   "businessDetails": {
     "address": {
@@ -133,8 +135,8 @@ window.VYB_CONFIG = {
     "request": {
       "depositPercent": 50,
       "priceNote": {
-        "es": "Precios en pesos argentinos · Lista de julio de 2026. Consultá si siguen vigentes. Los diseños en 3D se cobran aparte.",
-        "en": "Prices in Argentine pesos · July 2026 price list. Ask if these rates still apply. 3D nail art is priced separately."
+        "es": "Precios en pesos argentinos · Lista valores 2026, preguntar si siguen vigentes. Los diseños en 3D se cobran aparte.",
+        "en": "Prices in Argentine pesos · 2026 price list. Please check if prices are still current. 3D nail art is priced separately."
       },
       "removalOptions": [
         {
@@ -219,8 +221,8 @@ window.VYB_CONFIG = {
         "en": "Gel polish"
       },
       "description": {
-        "es": "Color o diseño sobre tu uña natural, con base y sellado.",
-        "en": "Color or nail art on your natural nails, with a base coat and top coat."
+        "es": "Técnica de manicura que utiliza un esmalte especial que se cura en lámpara LED o UV, logrando un acabado prolijo, brillante y resistente.\n\nSu duración es de 2 a 3 semanas, sin descascararse, manteniendo el color intacto.",
+        "en": "A manicure technique that uses a special polish cured under an LED or UV lamp for a neat, glossy and durable finish.\n\nIt lasts 2 to 3 weeks without chipping, keeping the color intact."
       },
       "currency": "ARS",
       "variants": [
@@ -245,12 +247,12 @@ window.VYB_CONFIG = {
     {
       "id": "kapping",
       "title": {
-        "es": "Kapping gel / nivelación",
+        "es": "Kapping gel - nivelación",
         "en": "Builder gel overlay"
       },
       "description": {
-        "es": "Refuerza y nivela la uña natural.",
-        "en": "Strengthens and evens out your natural nails."
+        "es": "Técnica que consiste en aplicar una capa de gel constructor sobre la uña natural para nivelar, reforzar y proteger.\n\nAyuda a que las uñas finas o naturalmente flexibles crezcan más firmes, y acompaña el largo de la uña natural.",
+        "en": "A technique that applies a layer of builder gel over the natural nail to smooth, strengthen and protect it.\n\nIt supports thin or naturally flexible nails as they grow and follows the length of the natural nail."
       },
       "currency": "ARS",
       "variants": [
@@ -275,12 +277,12 @@ window.VYB_CONFIG = {
     {
       "id": "soft-gel",
       "title": {
-        "es": "Extensión soft gel",
+        "es": "Extensiones soft gel",
         "en": "Soft gel extensions"
       },
       "description": {
-        "es": "Alargá tus uñas con tips de gel y elegí el acabado.",
-        "en": "Add length with soft gel tips and choose your finish."
+        "es": "Las extensiones soft gel son extensiones prefabricadas de gel flexible y liviano que se adhieren a la uña natural cubriéndola por completo.\n\nPermiten alargar, corregir forma y simetría, sin dañar la uña, logrando un acabado natural. Son más livianas que otros sistemas.",
+        "en": "Soft gel extensions are pre-made, lightweight, flexible gel tips that adhere to and fully cover the natural nail.\n\nThey add length and refine shape and symmetry without damaging the nail, for a natural finish. They are lighter than other extension systems."
       },
       "currency": "ARS",
       "variants": [
@@ -305,12 +307,12 @@ window.VYB_CONFIG = {
     {
       "id": "press-on",
       "title": {
-        "es": "Press-on nails",
+        "es": "Press on nails",
         "en": "Press-on nails"
       },
       "description": {
-        "es": "Tips personalizados en forma, largo y diseño, con kit de aplicación.",
-        "en": "Custom tips in your chosen shape, length and design, with an application kit."
+        "es": "Utiliza tips de soft gel que se adaptan a cada uña y se personalizan en diseño, forma y largo.\n\nSe entregan con kit de aplicación, lo que permite colocarlas y retirarlas fácilmente en casa, sin dañar la uña natural.\n\nSon ideales para usar por períodos cortos o eventos, con una duración de hasta 1 semana, según el uso y la aplicación.\nSon reutilizables.",
+        "en": "Soft gel tips are fitted to each nail and customized in design, shape and length.\n\nThey come with an application kit so you can put them on and remove them easily at home without damaging the natural nail.\n\nThey’re ideal for short-term wear or events and last up to one week, depending on wear and application.\nThey’re reusable."
       },
       "currency": "ARS",
       "variants": [
@@ -339,8 +341,8 @@ window.VYB_CONFIG = {
         "en": "Hand spa"
       },
       "description": {
-        "es": "Exfoliación, mascarilla e hidratación para manos y cutículas.",
-        "en": "Exfoliation, a mask and hydration for hands and cuticles."
+        "es": "Tratamiento de bienestar y cuidado profundo que combina exfoliación, mascarilla e hidratación intensiva.\n\nLa exfoliación elimina células muertas, la mascarilla nutre y repara la piel, y la hidratación devuelve suavidad, elasticidad y confort, mejorando visiblemente el aspecto de las manos y cutículas.",
+        "en": "A deep-care treatment that combines exfoliation, a mask and intensive hydration.\n\nExfoliation removes dead skin cells, the mask nourishes and repairs the skin, and hydration restores softness, elasticity and comfort, visibly improving the appearance of the hands and cuticles."
       },
       "currency": "ARS",
       "variants": []
@@ -352,8 +354,8 @@ window.VYB_CONFIG = {
         "en": "Removal"
       },
       "description": {
-        "es": "Al volver para hacerte otro servicio, el retirado no se cobra.",
-        "en": "Removal is free when you return for another service."
+        "es": "siempre que vuelvan a hacerse un servicio el retirado no se cobra!!",
+        "en": "Removal is free when you come back for another service!"
       },
       "currency": "ARS",
       "variants": [
@@ -416,24 +418,24 @@ window.VYB_CONFIG = {
       "closeMenu": "Close menu",
       "establishedLabel": "EST.",
       "demoNotice": "FICTIONAL STUDIO · ILLUSTRATIVE PHOTOGRAPHY",
-      "heroEyebrow": "NAIL STUDIO IN ROSARIO",
-      "heroLine1": "Your nails,",
-      "heroLine2": "your signature.",
+      "heroEyebrow": "BARRIO MARTÍN · ROSARIO",
+      "heroLine1": "Express yourself. Own your style.",
+      "heroLine2": "Be you in every detail.",
       "heroLine3": "A little detail. All you.",
-      "heroDescription": "Nail care with Agos in Barrio Martín. Find inspiration, choose your service and arrange your appointment.",
+      "heroDescription": "A.P Manicura. A space designed to care for your hands.",
       "heroBooking": "Book an appointment",
       "heroBasic": "CONTACT US",
       "heroBottomLeft": "THE ART IS IN THE DETAILS",
       "heroImageNote": "COLOR INSPIRATION",
       "servicesEyebrow": "SERVICES",
-      "servicesTitleFirst": "Find your",
-      "servicesTitleEm": "manicure.",
-      "servicesCaption": "Find your service and finish. Tap an option to add it to your appointment request.",
+      "servicesTitleFirst": "Choose your",
+      "servicesTitleEm": "service",
+      "servicesCaption": "Find what suits your nails",
       "samplePrices": "Illustrative prices in USD and estimated durations. This website does not sync its service list or prices with Setmore.",
-      "galleryEyebrow": "INSPIRATION",
-      "galleryTitleFirst": "Ideas for",
-      "galleryTitleEm": "your next visit.",
-      "galleryNote": "Swipe for more ideas. Tap any photo for a closer look.",
+      "galleryEyebrow": "inspo",
+      "galleryTitleFirst": "INSPO for",
+      "galleryTitleEm": "your next appointment",
+      "galleryNote": "Designs I’d love to create. We can adapt any of them by changing the colors, shapes or details to suit what you’re looking for.",
       "introEyebrow": "THE STUDIO",
       "introTitleFirst": "Nail care",
       "introTitleSecond": "The details",
@@ -519,7 +521,8 @@ window.VYB_CONFIG = {
       "aftercareTitle": "How to care for your nails",
       "aftercareEssential": "After your appointment",
       "aftercareExtra": "Extra care (optional)",
-      "aftercareReminder": "A quick reminder"
+      "aftercareReminder": "A quick reminder",
+      "decorationsTitle": "Nail art finishes"
     },
     "es": {
       "skip": "Saltar al contenido",
@@ -556,24 +559,24 @@ window.VYB_CONFIG = {
       "closeMenu": "Cerrar menú",
       "establishedLabel": "DESDE",
       "demoNotice": "ESTUDIO FICTICIO · FOTOGRAFÍAS ILUSTRATIVAS",
-      "heroEyebrow": "MANICURA EN ROSARIO",
-      "heroLine1": "Tus uñas,",
-      "heroLine2": "tu sello.",
+      "heroEyebrow": "BARRIO MARTÍN · ROSARIO",
+      "heroLine1": "Expresar(se), afirmar(se),",
+      "heroLine2": "ser (en) detalle.",
       "heroLine3": "Un pequeño detalle. Muy vos.",
-      "heroDescription": "Manicura con Agos en Barrio Martín. Encontrá ideas para tus uñas, elegí el servicio y coordiná tu turno.",
+      "heroDescription": "A.P Manicura. Un espacio pensado para cuidar tus manos.",
       "heroBooking": "Reservar turno",
       "heroBasic": "CONTACTANOS",
       "heroBottomLeft": "EL ARTE ESTÁ EN LOS DETALLES",
       "heroImageNote": "PALETA DE INSPIRACIÓN",
       "servicesEyebrow": "SERVICIOS",
-      "servicesTitleFirst": "Elegí tu",
-      "servicesTitleEm": "manicura.",
-      "servicesCaption": "Buscá el servicio y el acabado que más te gusten. Tocá una opción para llevarla al pedido de turno.",
+      "servicesTitleFirst": "elegí tu",
+      "servicesTitleEm": "servicio",
+      "servicesCaption": "Elegí lo que vaya con tus uñas",
       "samplePrices": "Precios ilustrativos en USD y duraciones estimadas. Esta web no sincroniza servicios ni precios con Setmore.",
-      "galleryEyebrow": "INSPIRACIÓN",
-      "galleryTitleFirst": "Ideas para",
-      "galleryTitleEm": "tu próximo turno.",
-      "galleryNote": "Deslizá para ver más ideas. Tocá cualquier foto para verla de cerca.",
+      "galleryEyebrow": "inspo",
+      "galleryTitleFirst": "INSPO para",
+      "galleryTitleEm": "tu próximo turno",
+      "galleryNote": "Diseños que tengo ganas de crear. Todo es adaptable: cambiamos colores, formas o detalles según lo que busques.",
       "introEyebrow": "EL ESTUDIO",
       "introTitleFirst": "Manicura",
       "introTitleSecond": "Después,",
@@ -659,7 +662,8 @@ window.VYB_CONFIG = {
       "aftercareTitle": "Cuidados de tus uñas",
       "aftercareEssential": "Después del turno",
       "aftercareExtra": "Cuidados extra (opcionales)",
-      "aftercareReminder": "Un recordatorio"
+      "aftercareReminder": "Un recordatorio",
+      "decorationsTitle": "Decoraciones"
     }
   },
   "aftercare": {
@@ -736,6 +740,28 @@ window.VYB_CONFIG = {
       "en": "Nail products can still break or lift. How long your manicure lasts also depends on your daily habits and care."
     }
   },
+  "decorations": [
+    {
+      "es": "Cromo",
+      "en": "Chrome"
+    },
+    {
+      "es": "Aurora",
+      "en": "Aurora"
+    },
+    {
+      "es": "Strass",
+      "en": "Rhinestones"
+    },
+    {
+      "es": "3D",
+      "en": "3D"
+    },
+    {
+      "es": "Glitter",
+      "en": "Glitter"
+    }
+  ],
   "template": {
     "defaults": {
       "language": "en",

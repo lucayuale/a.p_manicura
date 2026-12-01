@@ -68,6 +68,7 @@
     setText('[data-business-initial]', business.name.trim().charAt(0).toUpperCase());
     $('brand-link').setAttribute('aria-label', business.name);
     $('brand-link').title = business.name;
+    $('hero-title').classList.toggle('hero-title-compact', config.brand?.compactHeroTitle === true);
     $('demo-ribbon').hidden = !business.demoLabel;
     $('footer-demo-label').hidden = !business.demoLabel;
     $('sample-price-note').hidden = !business.demoLabel;
@@ -112,7 +113,7 @@
     const manifesto = safeImageSource(config.images.manifesto);
     $('hero-image').hidden = !hero;
     // Keep the interactive palette when a studio photo replaces the hero illustration.
-    $('gallery-palette').hidden = !hero;
+    $('gallery-palette').hidden = !hero || Boolean(config.decorations?.length);
     const paletteHost = hero ? $('gallery-palette') : $('hero-art');
     const palette = $('editorial-art');
     if (palette.parentElement !== paletteHost) paletteHost.append(palette);
@@ -144,6 +145,7 @@
     applyImages();
     renderServices();
     renderGallery();
+    renderDecorations();
     renderBookingWorkflow();
     renderAftercare();
     renderHours();
@@ -275,18 +277,31 @@
       image.src = safeImageSource(itemData.src);
       image.alt = local(itemData.alt);
       image.loading = 'lazy';
-      const overlay = document.createElement('span');
-      overlay.className = 'gallery-overlay';
-      const label = document.createElement('span');
-      label.textContent = local(itemData.label || itemData.caption || itemData.alt);
-      const arrow = document.createElement('span');
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = '↗';
-      overlay.append(label, arrow);
-      tile.append(image, overlay);
+      tile.append(image);
+      if (config.images.showGalleryCaptions !== false) {
+        const overlay = document.createElement('span');
+        overlay.className = 'gallery-overlay';
+        const label = document.createElement('span');
+        label.textContent = local(itemData.label || itemData.caption || itemData.alt);
+        const arrow = document.createElement('span');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '↗';
+        overlay.append(label, arrow);
+        tile.append(overlay);
+      }
       grid.append(tile);
     });
     updateGalleryControls();
+  }
+
+  function renderDecorations() {
+    const decorations = config.decorations || [];
+    $('decorations').hidden = decorations.length === 0;
+    $('decorations-list').replaceChildren(...decorations.map(name => {
+      const item = document.createElement('li');
+      item.textContent = local(name);
+      return item;
+    }));
   }
 
   const galleryTrack = $('gallery-grid');
@@ -661,7 +676,7 @@
     previousGalleryFocus = tile;
     lightboxImage.src = safeImageSource(item.large || item.src);
     lightboxImage.alt = local(item.alt);
-    $('lightbox-caption').textContent = local(item.caption);
+    $('lightbox-caption').textContent = config.images.showGalleryCaptions === false ? '' : local(item.caption);
     lightbox.hidden = false;
     document.body.classList.add('modal-open');
     $('lightbox-close').focus();
