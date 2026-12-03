@@ -419,8 +419,8 @@ window.VYB_CONFIG = {
     ]
   },
   "booking": {
-    "mode": "external",
-    "url": "",
+    "mode": "modal",
+    "url": "https://agostinac7ch.setmore.com/agostinapaganini",
     "request": {
       "priceExtraNote": {
         "es": "Los diseños en 3D se cobran aparte.",

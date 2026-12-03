@@ -60,6 +60,7 @@ img {display:block;max-width:100%}
 .hero h1 em {margin-top:.1em;color:var(--ink-2);font-weight:500}
 .hero-description {max-width:40ch;margin-top:34px;color:var(--text-muted-on-light)}
 .hero-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px 25px;margin-top:28px}
+#mobile-booking-action {display:none}
 .hero-art {min-width:0}
 .editorial-art,.hero-image {height:clamp(400px,46vw,610px);border-radius:5px}
 .hero-image,.manifesto-image {background-color:var(--paper-soft);background-size:cover;background-position:center}
@@ -150,6 +151,7 @@ img {display:block;max-width:100%}
 @media (max-width:600px) {
   .container {width:calc(100% - 36px)}
   #header-booking-action {display:none}
+  #mobile-booking-action {display:block}
   .header-actions {gap:4px}
   .hero-grid,.section-grid {grid-template-columns:minmax(0,1fr)}
   .hero h1 {font-size:clamp(60px,13vw,90px)}

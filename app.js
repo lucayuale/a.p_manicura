@@ -625,12 +625,12 @@
     container.append(link);
   }
 
-  function makeBookingAction(container, className, key) {
+  function makeBookingAction(container, className, key, openCalendar = false) {
     container.replaceChildren();
     if (mode !== 'booking') return;
     const isAgendaButton = container.id === 'manifesto-primary-action';
     if (isAgendaButton && (consultationOnly || (hasRequest && !bookingUrl))) return;
-    const guided = (hasRequest || consultationOnly) && !isAgendaButton;
+    const guided = !openCalendar && (hasRequest || consultationOnly) && !isAgendaButton;
     const action = document.createElement(guided || (bookingUrl && bookingMode === 'external') ? 'a' : 'button');
     action.className = className;
     if (guided) {
@@ -660,11 +660,17 @@
 
   function renderActions() {
     const header = $('header-booking-action');
+    const mobileBooking = $('mobile-booking-action');
     const hero = $('hero-primary-action');
     const manifesto = $('manifesto-primary-action');
     const visit = $('visit-primary-action');
     if (mode === 'booking') {
-      makeBookingAction(header, 'button button-outline header-book', 'bookNow');
+      const consultationCalendar = consultationOnly && Boolean(bookingUrl);
+      makeBookingAction(header, 'button button-outline header-book', consultationCalendar ? 'manifestoBooking' : 'bookNow', consultationCalendar);
+      if (mobileBooking && consultationCalendar) {
+        mobileBooking.hidden = false;
+        makeBookingAction(mobileBooking, 'button button-gold', 'manifestoBooking', true);
+      }
       makeBookingAction(hero, 'button button-gold', 'heroBooking');
       makeBookingAction(manifesto, 'button button-gold', 'manifestoBooking');
       makeBookingAction(visit, 'button button-dark', 'visitBooking');
