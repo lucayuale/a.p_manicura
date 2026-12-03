@@ -58,47 +58,332 @@ window.VYB_CONFIG = {
     "manifesto": "",
     "gallery": [
       {
-        "src": "assets/nude-brillo.webp",
+        "src": "assets/inspo-01.webp",
         "alt": {
-          "es": "Manicura nude almendrada con acabado brillante",
-          "en": "Glossy nude almond nails"
-        },
-        "caption": {
-          "es": "Nude brillante",
-          "en": "Glossy nude"
+          "es": "Uñas oscuras con adornos plateados",
+          "en": "Dark nails with silver embellishments"
         }
       },
       {
-        "src": "assets/verde-oliva.webp",
+        "src": "assets/inspo-02.webp",
         "alt": {
-          "es": "Manicura verde oliva sobre uñas almendradas",
-          "en": "Olive green almond nails"
-        },
-        "caption": {
-          "es": "Verde oliva",
-          "en": "Olive green"
+          "es": "Diseños negros y plateados con relieve",
+          "en": "Black and silver nail art with raised accents"
         }
       },
       {
-        "src": "assets/diseno-detalle.webp",
+        "src": "assets/inspo-03.webp",
         "alt": {
-          "es": "Uñas con diseños variados, brillo y detalles gráficos",
-          "en": "Nails with mixed designs, shimmer and graphic details"
-        },
-        "caption": {
-          "es": "Diseños combinados",
-          "en": "Mixed nail art"
+          "es": "Uñas celestes y plateadas con brillos",
+          "en": "Light blue and silver nails with shimmer"
         }
       },
       {
-        "src": "assets/press-on-oliva.webp",
+        "src": "assets/inspo-04.webp",
         "alt": {
-          "es": "Tips press-on verdes con adornos dorados",
-          "en": "Green press-on nails with gold accents"
-        },
-        "caption": {
-          "es": "Press-on con detalles dorados",
-          "en": "Press-ons with gold accents"
+          "es": "Uñas cortas con diseños dorados y rosas",
+          "en": "Short nails with gold and pink designs"
+        }
+      },
+      {
+        "src": "assets/inspo-05.webp",
+        "alt": {
+          "es": "Manicura multicolor con detalles florales",
+          "en": "Multicolored nails with floral details"
+        }
+      },
+      {
+        "src": "assets/inspo-06.webp",
+        "alt": {
+          "es": "Uñas largas neutras con acentos metalizados",
+          "en": "Long neutral nails with metallic accents"
+        }
+      },
+      {
+        "src": "assets/inspo-07.webp",
+        "alt": {
+          "es": "Uñas verdes y doradas con detalles en relieve",
+          "en": "Green and gold nails with raised details"
+        }
+      },
+      {
+        "src": "assets/inspo-08.webp",
+        "alt": {
+          "es": "Uñas metalizadas con diseños variados",
+          "en": "Metallic nails with mixed designs"
+        }
+      },
+      {
+        "src": "assets/inspo-09.webp",
+        "alt": {
+          "es": "Uñas beige y plateadas con acabado brillante",
+          "en": "Glossy beige and silver nails"
+        }
+      },
+      {
+        "src": "assets/inspo-10.webp",
+        "alt": {
+          "es": "Uñas nude con trazos bordó",
+          "en": "Nude nails with burgundy lines"
+        }
+      },
+      {
+        "src": "assets/inspo-11.webp",
+        "alt": {
+          "es": "Uñas rosas con detalles amarillos y en relieve",
+          "en": "Pink nails with yellow and raised accents"
+        }
+      },
+      {
+        "src": "assets/inspo-12.webp",
+        "alt": {
+          "es": "Manicura rosa y amarilla con adornos",
+          "en": "Pink and yellow nails with embellishments"
+        }
+      },
+      {
+        "src": "assets/inspo-13.webp",
+        "alt": {
+          "es": "Manicura multicolor junto a muestras de color",
+          "en": "Multicolored nails with color swatches"
+        }
+      },
+      {
+        "src": "assets/inspo-14.webp",
+        "alt": {
+          "es": "Uñas postizas azules y naranjas con motivos gráficos",
+          "en": "Blue and orange press-ons with graphic designs"
+        }
+      },
+      {
+        "src": "assets/inspo-15.webp",
+        "alt": {
+          "es": "Uñas largas con formas blancas, bordó y verdes",
+          "en": "Long nails with white, burgundy and green shapes"
+        }
+      },
+      {
+        "src": "assets/inspo-16.webp",
+        "alt": {
+          "es": "Uñas naranjas y plateadas con curvas",
+          "en": "Orange and silver nails with curved designs"
+        }
+      },
+      {
+        "src": "assets/inspo-17.webp",
+        "alt": {
+          "es": "Uñas en tonos tierra con puntas y detalles metalizados",
+          "en": "Earth-toned nails with metallic tips and accents"
+        }
+      },
+      {
+        "src": "assets/inspo-18.webp",
+        "alt": {
+          "es": "Uñas claras con motivos blancos y plateados",
+          "en": "Light nails with white and silver motifs"
+        }
+      },
+      {
+        "src": "assets/inspo-19.webp",
+        "alt": {
+          "es": "Uñas negras y plateadas en punta",
+          "en": "Pointed black and silver nails"
+        }
+      },
+      {
+        "src": "assets/inspo-20.webp",
+        "alt": {
+          "es": "Uñas largas nude con acabado brillante",
+          "en": "Long glossy nude nails"
+        }
+      },
+      {
+        "src": "assets/inspo-21.webp",
+        "alt": {
+          "es": "Uñas plateadas con efecto espejo",
+          "en": "Silver mirror-finish nails"
+        }
+      },
+      {
+        "src": "assets/inspo-22.webp",
+        "alt": {
+          "es": "Manicura negra y blanca con detalles metalizados",
+          "en": "Black and white nails with metallic accents"
+        }
+      },
+      {
+        "src": "assets/inspo-23.webp",
+        "alt": {
+          "es": "Uñas claras en punta con detalles plateados",
+          "en": "Pointed light nails with silver accents"
+        }
+      },
+      {
+        "src": "assets/inspo-24.webp",
+        "alt": {
+          "es": "Uñas en tonos marrones con detalles claros",
+          "en": "Brown-toned nails with light accents"
+        }
+      },
+      {
+        "src": "assets/inspo-25.webp",
+        "alt": {
+          "es": "Collage de manicura naranja con texturas y referencias",
+          "en": "Collage of orange nail art with textures and references"
+        }
+      },
+      {
+        "src": "assets/inspo-26.webp",
+        "alt": {
+          "es": "Uñas rosas y plateadas con líneas oscuras",
+          "en": "Pink and silver nails with dark lines"
+        }
+      },
+      {
+        "src": "assets/inspo-27.webp",
+        "alt": {
+          "es": "Uñas largas en tonos verdes, naranjas y bordó",
+          "en": "Long nails in green, orange and burgundy"
+        }
+      },
+      {
+        "src": "assets/inspo-28.webp",
+        "alt": {
+          "es": "Uñas almendradas con acabado perlado",
+          "en": "Pearlescent almond-shaped nails"
+        }
+      },
+      {
+        "src": "assets/inspo-29.webp",
+        "alt": {
+          "es": "Uñas cortas neutras con brillo",
+          "en": "Short glossy neutral nails"
+        }
+      },
+      {
+        "src": "assets/inspo-30.webp",
+        "alt": {
+          "es": "Uñas cortas bordó con un acento azul",
+          "en": "Short burgundy nails with a blue accent"
+        }
+      },
+      {
+        "src": "assets/inspo-31.webp",
+        "alt": {
+          "es": "Uñas largas bordó con motivos en relieve",
+          "en": "Long burgundy nails with raised motifs"
+        }
+      },
+      {
+        "src": "assets/inspo-32.webp",
+        "alt": {
+          "es": "Manicura roja y blanca con lunares negros",
+          "en": "Red and white nails with black polka dots"
+        }
+      },
+      {
+        "src": "assets/inspo-33.webp",
+        "alt": {
+          "es": "Uñas marrones y blancas con trazos ondulados",
+          "en": "Brown and white nails with wavy lines"
+        }
+      },
+      {
+        "src": "assets/inspo-34.webp",
+        "alt": {
+          "es": "Uñas almendradas verdes con bordes claros",
+          "en": "Green almond-shaped nails with light outlines"
+        }
+      },
+      {
+        "src": "assets/inspo-35.webp",
+        "alt": {
+          "es": "Collage de diseños de uñas con tonos y acabados variados",
+          "en": "Collage of nail designs in assorted shades and finishes"
+        }
+      },
+      {
+        "src": "assets/inspo-36.webp",
+        "alt": {
+          "es": "Uñas claras con detalles curvos dorados y verdes",
+          "en": "Light nails with curved gold and green details"
+        }
+      },
+      {
+        "src": "assets/inspo-37.webp",
+        "alt": {
+          "es": "Uñas en punta con acabados metálicos y perlados",
+          "en": "Pointed nails with metallic and pearlescent finishes"
+        }
+      },
+      {
+        "src": "assets/inspo-38.webp",
+        "alt": {
+          "es": "Uñas bordó y plateadas con acabado brillante",
+          "en": "Glossy burgundy and silver nails"
+        }
+      },
+      {
+        "src": "assets/inspo-39.webp",
+        "alt": {
+          "es": "Uñas largas con diseños verdes y marrones",
+          "en": "Long nails with green and brown designs"
+        }
+      },
+      {
+        "src": "assets/inspo-40.webp",
+        "alt": {
+          "es": "Uñas largas con puntas claras",
+          "en": "Long nails with light tips"
+        }
+      },
+      {
+        "src": "assets/inspo-41.webp",
+        "alt": {
+          "es": "Uñas bordó en punta con detalles plateados",
+          "en": "Pointed burgundy nails with silver accents"
+        }
+      },
+      {
+        "src": "assets/inspo-42.webp",
+        "alt": {
+          "es": "Manicura bordó y blanca con espirales",
+          "en": "Burgundy and white nails with swirls"
+        }
+      },
+      {
+        "src": "assets/inspo-43.webp",
+        "alt": {
+          "es": "Uñas cortas en tonos neutros con diseños combinados",
+          "en": "Short neutral nails with mixed designs"
+        }
+      },
+      {
+        "src": "assets/inspo-44.webp",
+        "alt": {
+          "es": "Uñas rojas con motivos blancos y brillo",
+          "en": "Red nails with white motifs and glitter"
+        }
+      },
+      {
+        "src": "assets/inspo-45.webp",
+        "alt": {
+          "es": "Uñas azul oscuro con líneas claras",
+          "en": "Dark blue nails with light lines"
+        }
+      },
+      {
+        "src": "assets/inspo-46.webp",
+        "alt": {
+          "es": "Uñas largas con diseños rosados y negros",
+          "en": "Long nails with pink and black designs"
+        }
+      },
+      {
+        "src": "assets/inspo-47.webp",
+        "alt": {
+          "es": "Uñas verdes, marrones y blancas con formas curvas",
+          "en": "Green, brown and white nails with curved shapes"
         }
       }
     ],
