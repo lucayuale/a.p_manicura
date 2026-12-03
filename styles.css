@@ -437,10 +437,20 @@ img {display:block;max-width:100%}
 .booking-request h3 {margin:0 0 16px;font:600 34px/1.06 var(--display)}
 .request-fields {display:grid;gap:12px;margin-bottom:18px}
 .request-fields label {display:grid;gap:5px;min-width:0;font-size:13px;font-weight:700}
-.request-fields :is(select,input) {
+.request-fields :is(select,input:not([type="file"]),textarea) {
   display:block;width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid #987e87;
   border-radius:4px;background:var(--white,#fffcf8);color:var(--ink);font:400 16px/1.4 var(--sans);
 }
+.consultation-form {max-width:620px;margin:24px auto 0;text-align:left}
+.consultation-form textarea {resize:vertical}
+.consultation-attachments {min-width:0;margin:0;padding:12px;border:1px solid var(--line);border-radius:4px}
+.consultation-attachments legend {padding:0 4px;font-size:13px;font-weight:700}
+.consultation-actions {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.consultation-actions label.button {position:relative;display:inline-flex;cursor:pointer}
+.consultation-actions label:focus-within {outline:2px solid var(--ink-2);outline-offset:2px}
+.consultation-selected {margin:8px 0 0;font-size:13px;overflow-wrap:anywhere}
+.consultation-selected:empty {display:none}
+.consultation-attachments .text-link {margin-top:6px;padding:4px 0;border:0;background:none;color:inherit;cursor:pointer}
 .request-fields [aria-invalid="true"] {border:2px solid var(--button)}
 .request-error {color:var(--button);margin-bottom:12px;font-size:13px;font-weight:700}
 .request-help,.booking-note p:not(.eyebrow) {margin-top:12px;font-size:13px;color:var(--text-muted-on-light)}

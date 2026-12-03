@@ -419,8 +419,8 @@ window.VYB_CONFIG = {
     ]
   },
   "booking": {
-    "mode": "modal",
-    "url": "https://agostinac7ch.setmore.com/agostinapaganini",
+    "mode": "external",
+    "url": "",
     "request": {
       "priceExtraNote": {
         "es": "Los diseños en 3D se cobran aparte.",
@@ -509,7 +509,8 @@ window.VYB_CONFIG = {
           }
         }
       ]
-    }
+    },
+    "consultationOnly": true
   },
   "services": [
     {
@@ -672,7 +673,7 @@ window.VYB_CONFIG = {
       "navServices": "Services",
       "navGallery": "Inspiration",
       "navVisit": "Contact",
-      "bookNow": "Book an appointment",
+      "bookNow": "Ask a question",
       "exploreServices": "View services",
       "scrollToExplore": "SCROLL TO EXPLORE",
       "locationLabel": "LOCATION",
@@ -705,7 +706,7 @@ window.VYB_CONFIG = {
       "heroLine2": "Be you in every detail.",
       "heroLine3": "A little detail. All you.",
       "heroDescription": "A.P Manicura. A space designed to care for your hands.",
-      "heroBooking": "Book an appointment",
+      "heroBooking": "Ask a question",
       "heroBasic": "CONTACT US",
       "heroBottomLeft": "THE ART IS IN THE DETAILS",
       "heroImageNote": "COLOR INSPIRATION",
@@ -734,10 +735,10 @@ window.VYB_CONFIG = {
       "manifestoBooking": "Book your appointment",
       "manifestoBasic": "CONTACT US",
       "storyPhotoNote": "A.P. Manicura studio",
-      "bookingEyebrow": "APPOINTMENTS",
-      "bookingTitleFirst": "Make time",
-      "bookingTitleEm": "for yourself.",
-      "bookingDescription": "Choose your service, date and time directly in our online booking calendar.",
+      "bookingEyebrow": "INQUIRIES",
+      "bookingTitleFirst": "Ask a",
+      "bookingTitleEm": "question.",
+      "bookingDescription": "Tell me how I can help.",
       "bookingDemoNote": "Book your appointment through WhatsApp.",
       "stepOneTitle": "Choose your service",
       "stepOneBody": "Explore the menu here, then choose from the services available in Setmore.",
@@ -750,7 +751,7 @@ window.VYB_CONFIG = {
       "visitTitleEm": "in Barrio Martín.",
       "visitTitleLast": "",
       "visitDescription": "Contact details and hours for this fictional studio are placeholders. Add verified business information before publishing.",
-      "visitBooking": "Book an appointment",
+      "visitBooking": "Ask a question",
       "visitBasic": "CONTACT US",
       "visitCardBottom": "WE LOOK FORWARD TO MEETING YOU",
       "contactDemoNote": "Fictional business · No real location is represented.",
@@ -771,7 +772,7 @@ window.VYB_CONFIG = {
       "faqRemovalAnswer": "Mention it when you get in touch and say which product you have, if you know. The studio can tell you whether it needs to be removed.",
       "faqPriceQuestion": "How much does it cost and how long does it take?",
       "faqPriceAnswer": "Send a WhatsApp message with the service you’re interested in and a reference photo if you have one.",
-      "navBooking": "Appointments",
+      "navBooking": "Inquiries",
       "navPolicies": "Policies",
       "requestTitle": "Prepare your request",
       "requestService": "Service",
@@ -801,7 +802,20 @@ window.VYB_CONFIG = {
       "aftercareExtra": "Extra care (optional)",
       "aftercareReminder": "A quick reminder",
       "decorationsTitle": "Nail art finishes",
-      "bookingPhotoTitle": "Photos and references"
+      "bookingPhotoTitle": "Photos and references",
+      "consultationSubject": "What is your inquiry about?",
+      "consultationDescription": "Description",
+      "consultationAttachments": "Files or photos (optional)",
+      "consultationSelectFiles": "Attach files",
+      "consultationCamera": "Take a photo",
+      "consultationClear": "Remove attachments",
+      "consultationOpen": "Open Agos’s chat",
+      "consultationShare": "Share with attachments",
+      "consultationHelp": "Your inquiry opens as a draft in WhatsApp. Tap Send to share it with Agos.",
+      "consultationShareHelp": "To include the files, tap Share with attachments, then select WhatsApp and Agos’s chat. You can also open the chat and attach them there.",
+      "consultationManualHelp": "Open Agos’s chat and attach your files in WhatsApp before sending.",
+      "consultationRequired": "Please fill out this field.",
+      "consultationIntro": "Hi, Agos! I’m getting in touch from the A.P. Manicura website."
     },
     "es": {
       "skip": "Saltar al contenido",
@@ -810,7 +824,7 @@ window.VYB_CONFIG = {
       "navServices": "Servicios",
       "navGallery": "Inspo",
       "navVisit": "Contacto",
-      "bookNow": "Reservar turno",
+      "bookNow": "Hacer una consulta",
       "exploreServices": "Ver servicios",
       "scrollToExplore": "DESCUBRÍ MÁS",
       "locationLabel": "UBICACIÓN",
@@ -843,7 +857,7 @@ window.VYB_CONFIG = {
       "heroLine2": "ser (en) detalle.",
       "heroLine3": "Un pequeño detalle. Muy vos.",
       "heroDescription": "A.P Manicura. Un espacio pensado para cuidar tus manos.",
-      "heroBooking": "Reservar turno",
+      "heroBooking": "Hacer una consulta",
       "heroBasic": "CONTACTANOS",
       "heroBottomLeft": "EL ARTE ESTÁ EN LOS DETALLES",
       "heroImageNote": "PALETA DE INSPIRACIÓN",
@@ -872,10 +886,10 @@ window.VYB_CONFIG = {
       "manifestoBooking": "Reservá tu turno",
       "manifestoBasic": "CONTACTANOS",
       "storyPhotoNote": "Espacio de A.P. Manicura",
-      "bookingEyebrow": "TURNOS",
-      "bookingTitleFirst": "Un rato",
-      "bookingTitleEm": "para vos.",
-      "bookingDescription": "Elegí tu servicio, día y horario directamente en nuestra agenda automática.",
+      "bookingEyebrow": "CONSULTAS",
+      "bookingTitleFirst": "Hacé tu",
+      "bookingTitleEm": "consulta.",
+      "bookingDescription": "Contame en qué te puedo ayudar.",
       "bookingDemoNote": "Coordiná tu turno por WhatsApp.",
       "stepOneTitle": "Elegí tu servicio",
       "stepOneBody": "Explorá la propuesta aquí y elegí entre los servicios disponibles dentro de Setmore.",
@@ -888,7 +902,7 @@ window.VYB_CONFIG = {
       "visitTitleEm": "en Barrio Martín.",
       "visitTitleLast": "",
       "visitDescription": "Los datos de contacto y horarios del estudio ficticio son ejemplos. Agregá información real y verificada antes de publicar.",
-      "visitBooking": "Reservar turno",
+      "visitBooking": "Hacer una consulta",
       "visitBasic": "CONTACTANOS",
       "visitCardBottom": "TE ESPERAMOS",
       "contactDemoNote": "Negocio ficticio · No representa una ubicación real.",
@@ -909,7 +923,7 @@ window.VYB_CONFIG = {
       "faqRemovalAnswer": "Avisá al consultar por tu turno y contá qué producto tenés, si lo sabés. Así pueden decirte si hace falta un retiro.",
       "faqPriceQuestion": "¿Dónde consulto el precio y la duración?",
       "faqPriceAnswer": "Escribí por WhatsApp con el servicio que te interesa y, si tenés, una foto de referencia.",
-      "navBooking": "Turnos",
+      "navBooking": "Consultas",
       "navPolicies": "Políticas",
       "requestTitle": "Prepará tu consulta",
       "requestService": "Servicio",
@@ -939,7 +953,20 @@ window.VYB_CONFIG = {
       "aftercareExtra": "Cuidados extra (opcionales)",
       "aftercareReminder": "Un recordatorio",
       "decorationsTitle": "Decoraciones",
-      "bookingPhotoTitle": "Fotos y referencias"
+      "bookingPhotoTitle": "Fotos y referencias",
+      "consultationSubject": "¿Cuál es tu consulta?",
+      "consultationDescription": "Descripción",
+      "consultationAttachments": "Archivos o fotos (opcional)",
+      "consultationSelectFiles": "Adjuntar archivos",
+      "consultationCamera": "Sacar una foto",
+      "consultationClear": "Quitar adjuntos",
+      "consultationOpen": "Abrir chat de Agos",
+      "consultationShare": "Compartir con adjuntos",
+      "consultationHelp": "Tu consulta se abre escrita en WhatsApp. Tocá Enviar para que le llegue a Agos.",
+      "consultationShareHelp": "Para incluir los archivos, tocá Compartir con adjuntos y elegí WhatsApp y el chat de Agos. También podés abrir el chat y adjuntarlos ahí.",
+      "consultationManualHelp": "Abrí el chat de Agos y adjuntá tus archivos en WhatsApp antes de enviar.",
+      "consultationRequired": "Completá este campo.",
+      "consultationIntro": "¡Hola, Agos! Te escribo desde la web de A.P. Manicura."
     }
   },
   "aftercare": {
@@ -1057,8 +1084,8 @@ window.VYB_CONFIG = {
         "en": "How long does the service take?"
       },
       "answer": {
-        "es": "La duración depende del servicio elegido y del diseño. Al momento de reservar vas a poder consultar el tiempo estimado.",
-        "en": "The duration depends on the service and design you choose. You can check the estimated time when booking."
+        "es": "La duración depende del servicio y el diseño. Podés preguntarme por el tiempo estimado en el formulario de consulta.",
+        "en": "Timing depends on the service and design. You can ask me for an estimate using the inquiry form."
       }
     },
     {
@@ -1088,8 +1115,8 @@ window.VYB_CONFIG = {
         "en": "What if I already have product on my nails?"
       },
       "answer": {
-        "es": "Al reservar, seleccioná la opción de retirado e indicá quién realizó el trabajo anterior. Si tenés dudas sobre qué corresponde, podés consultarme antes del turno.",
-        "en": "When booking, select the removal option and tell me who applied the previous product. If you’re unsure, message me before your appointment."
+        "es": "Contame en la descripción de tu consulta si necesitás retirado y quién hizo el trabajo anterior. Si tenés dudas, podés mandar una foto.",
+        "en": "Let me know in your inquiry if you need removal and who did the previous work. If you’re unsure, you can send a photo."
       }
     },
     {

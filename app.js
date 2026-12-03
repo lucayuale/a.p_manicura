@@ -37,7 +37,9 @@
   const bookingUrlWasProvided = Boolean(String(config.booking?.url || '').trim());
   const whatsappUrl = externalAction('whatsapp');
   const requestConfig = config.booking?.request;
-  const hasRequest = mode === 'booking' && Boolean(requestConfig && whatsappUrl && config.services?.length);
+  const consultationForm = $('consultation-form');
+  const consultationOnly = mode === 'booking' && config.booking?.consultationOnly === true && Boolean(whatsappUrl && consultationForm);
+  const hasRequest = !consultationOnly && mode === 'booking' && Boolean(requestConfig && whatsappUrl && config.services?.length);
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const requestService = $('request-service');
   const requestVariant = $('request-variant');
@@ -129,7 +131,7 @@
   function applyTranslations() {
     document.documentElement.lang = language;
     document.querySelectorAll('[data-i18n]').forEach(element => { element.textContent = t(element.dataset.i18n); });
-    if (bookingUrl) document.querySelector('[data-booking-unconfigured]')?.setAttribute('hidden', '');
+    if (bookingUrl || consultationOnly) document.querySelector('[data-booking-unconfigured]')?.setAttribute('hidden', '');
     const nextLanguage = languages.find(candidate => candidate !== language);
     const languageButton = $('lang-toggle');
     languageButton.innerHTML = nextLanguage ? `${nextLanguage.toUpperCase()} <span aria-hidden="true">↗</span>` : '';
@@ -148,6 +150,7 @@
     renderGallery();
     renderDecorations();
     renderBookingWorkflow();
+    if (consultationOnly) renderConsultationAttachments();
     renderFaq();
     renderAftercare();
     renderHours();
@@ -176,6 +179,13 @@
       action.type = 'button';
       action.setAttribute('aria-label', `${local(service.title)} — ${t('bookNow')}`);
       action.addEventListener('click', () => {
+        if (consultationOnly) {
+          closeMenu();
+          $('consultation-subject').value = local(service.title);
+          $('consultation-subject').focus({preventScroll:true});
+          consultationForm.scrollIntoView({behavior: motion.matches ? 'instant' : 'smooth', block:'center'});
+          return;
+        }
         if (hasRequest) { openRequest(service.id); return; }
         if (bookingUrl && bookingMode === 'modal') openBookingModal(action);
         else showBookingStatus();
@@ -361,8 +371,9 @@
   function renderBookingWorkflow() {
     const policies = requestConfig?.policies || [];
     $('booking-workflow').hidden = !hasRequest;
+    if (consultationForm) consultationForm.hidden = !consultationOnly;
     document.querySelectorAll('[data-guided-booking]').forEach(link => {
-      link.hidden = link.hash === '#policies' ? !policies.length : !hasRequest;
+      link.hidden = link.hash === '#policies' ? !policies.length : !(hasRequest || consultationOnly);
     });
     $('policies').hidden = !policies.length;
     $('policy-list').replaceChildren(...policies.map((item, index) => {
@@ -457,6 +468,57 @@
     ].filter(Boolean).join('\n');
     window.location.assign(whatsappUrl + '?text=' + encodeURIComponent(message));
   });
+
+  function consultationFiles() {
+    return [...$('consultation-files').files, ...$('consultation-camera').files];
+  }
+
+  function renderConsultationAttachments() {
+    const files = consultationFiles();
+    const shareAvailable = files.length > 0 && navigator.canShare?.({files});
+    $('consultation-selected').textContent = files.map(file => file.name).join(', ');
+    $('consultation-clear').hidden = files.length === 0;
+    $('consultation-share').hidden = !shareAvailable;
+    $('consultation-help').textContent = t(shareAvailable ? 'consultationShareHelp' : files.length ? 'consultationManualHelp' : 'consultationHelp');
+  }
+
+  if (consultationOnly) {
+    const subject = $('consultation-subject');
+    const description = $('consultation-description');
+    for (const field of [subject, description]) {
+      field.addEventListener('input', () => field.setCustomValidity(''));
+    }
+    for (const id of ['consultation-files', 'consultation-camera']) {
+      $(id).addEventListener('change', renderConsultationAttachments);
+    }
+    $('consultation-clear').addEventListener('click', () => {
+      $('consultation-files').value = '';
+      $('consultation-camera').value = '';
+      $('consultation-files').focus();
+      renderConsultationAttachments();
+    });
+    consultationForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      for (const field of [subject, description]) {
+        field.setCustomValidity(field.value.trim() ? '' : t('consultationRequired'));
+      }
+      if (!consultationForm.reportValidity()) return;
+      const message = [
+        t('consultationIntro'),
+        t('consultationSubject') + ': ' + subject.value.trim(),
+        t('consultationDescription') + ': ' + description.value.trim()
+      ].join('\n\n');
+      if (event.submitter === $('consultation-share')) {
+        try {
+          await navigator.share({text:message, files:consultationFiles()});
+        } catch (error) {
+          if (error.name !== 'AbortError') $('consultation-help').textContent = t('consultationManualHelp');
+        }
+        return;
+      }
+      window.location.assign(whatsappUrl + '?text=' + encodeURIComponent(message));
+    });
+  }
 
   function renderAftercare() {
     const care = config.aftercare;
@@ -567,8 +629,8 @@
     container.replaceChildren();
     if (mode !== 'booking') return;
     const isAgendaButton = container.id === 'manifesto-primary-action';
-    if (hasRequest && isAgendaButton && !bookingUrl) return;
-    const guided = hasRequest && !isAgendaButton;
+    if (isAgendaButton && (consultationOnly || (hasRequest && !bookingUrl))) return;
+    const guided = (hasRequest || consultationOnly) && !isAgendaButton;
     const action = document.createElement(guided || (bookingUrl && bookingMode === 'external') ? 'a' : 'button');
     action.className = className;
     if (guided) {
