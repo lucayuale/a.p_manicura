@@ -118,6 +118,7 @@
     const palette = $('editorial-art');
     if (palette.parentElement !== paletteHost) paletteHost.append(palette);
     palette.classList.toggle('reveal', Boolean(hero));
+    $('story').hidden = config.showStory === false;
     $('studio-photo').hidden = !manifesto;
     const cover = $('hero-image').querySelector('img');
     if (cover) cover.alt = local(config.images.heroAlt);
@@ -147,6 +148,7 @@
     renderGallery();
     renderDecorations();
     renderBookingWorkflow();
+    renderFaq();
     renderAftercare();
     renderHours();
     renderContacts();
@@ -203,14 +205,17 @@
       for (const variant of service.variants) {
         const item = document.createElement('span');
         const label = document.createElement('span');
-        const price = document.createElement('b');
         label.textContent = local(variant.label);
-        price.textContent = formatPrice(variant.price, service.currency);
-        item.append(label, price);
+        item.append(label);
+        if (serviceDisplay.price) {
+          const price = document.createElement('b');
+          price.textContent = formatPrice(variant.price, service.currency);
+          item.append(price);
+        }
         options.append(item);
       }
-      if (!service.variants.length) options.textContent = t('priceOnRequest');
-      copy.append(options);
+      if (!service.variants.length && serviceDisplay.price) options.textContent = t('priceOnRequest');
+      if (options.hasChildNodes()) copy.append(options);
     }
     if (Array.isArray(service.variants)) action.removeAttribute('aria-label');
     action.append(number, copy);
@@ -374,13 +379,36 @@
     if (!hasRequest) return;
     $('booking-note').querySelector('[data-i18n="readPolicies"]').hidden = !policies.length;
     $('booking-note-title').textContent = requestConfig.depositPercent
-      ? t('depositHeadline').replace('{percent}', requestConfig.depositPercent) : '';
+      ? t('depositHeadline').replace('{percent}', requestConfig.depositPercent) : t('bookingPhotoTitle');
     $('booking-note').querySelector('[data-i18n="depositLabel"]').hidden = !requestConfig.depositPercent;
     $('booking-note').querySelector('[data-i18n="depositHelp"]').hidden = !requestConfig.depositPercent;
     populateSelect(requestService, config.services, 'title');
     populateSelect(requestRemoval, requestConfig.removalOptions, 'label');
     updateServiceOptions();
     if (!requestError.hidden) requestError.textContent = t('requestError');
+  }
+
+  function renderFaq() {
+    if (!config.faq) return;
+    const list = $('faq-list');
+    const expanded = [...list.children].map(item => item.open);
+    list.replaceChildren(...config.faq.map((entry, index) => {
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      const answer = document.createElement('p');
+      details.open = Boolean(expanded[index]);
+      summary.textContent = local(entry.question);
+      answer.textContent = local(entry.answer);
+      if (entry.policyLink && !$('policies').hidden) {
+        const link = document.createElement('a');
+        link.href = '#policies';
+        link.className = 'text-link';
+        link.textContent = t('readPolicies');
+        answer.append(document.createElement('br'), link);
+      }
+      details.append(summary, answer);
+      return details;
+    }));
   }
 
   function openRequest(id) {
