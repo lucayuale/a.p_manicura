@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15">
-  <script src="config.js?v=15" defer></script>
-  <script src="app.js?v=15" defer></script>
+  <link rel="stylesheet" href="styles.css?v=16">
+  <script src="config.js?v=16" defer></script>
+  <script src="app.js?v=16" defer></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
@@ -46,7 +46,7 @@
         <p class="eyebrow" data-i18n="heroEyebrow"></p>
         <h1 id="hero-title"><span data-i18n="heroLine1"></span> <em data-i18n="heroLine2"></em></h1>
         <p class="hero-description" data-i18n="heroDescription"></p>
-        <div class="hero-actions"><div id="mobile-booking-action" hidden></div><div id="hero-primary-action"></div><a class="text-link" href="#services" data-i18n="exploreServices"></a></div>
+        <div class="hero-actions"><div id="hero-primary-action"></div><a class="text-link" href="#services" data-i18n="exploreServices"></a></div>
       </div>
       <div class="hero-art reveal" id="hero-art">
         <div class="hero-image" id="hero-image"><img src="assets/perfil-agos.webp" alt="Collage en blanco y negro de Agos con herramientas y muestras de manicura" width="1131" height="1600" fetchpriority="high"></div>
@@ -261,6 +261,16 @@
     </section>
   </div>
   <!-- VYB-BOOKING-MODAL-END -->
-<div class="lightbox" id="image-lightbox" hidden role="dialog" aria-modal="true" aria-label="Gallery image"><button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image">✕</button><img id="lightbox-image" alt="Selected gallery image"/><p id="lightbox-caption"></p></div>
+<div class="lightbox" id="image-lightbox" hidden role="dialog" aria-modal="true" aria-label="Gallery image">
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image">✕</button>
+  <img id="lightbox-image" alt="">
+  <p id="lightbox-caption" hidden></p>
+  <div class="lightbox-controls" id="lightbox-controls" hidden>
+    <button id="lightbox-previous" type="button"><span aria-hidden="true">←</span><span class="visually-hidden" data-i18n="galleryBack"></span></button>
+    <span id="lightbox-position" aria-live="polite"></span>
+    <button id="lightbox-next" type="button"><span aria-hidden="true">→</span><span class="visually-hidden" data-i18n="galleryNext"></span></button>
+  </div>
+</div>
+
 </body>
 </html>

@@ -60,7 +60,6 @@ img {display:block;max-width:100%}
 .hero h1 em {margin-top:.1em;color:var(--ink-2);font-weight:500}
 .hero-description {max-width:40ch;margin-top:34px;color:var(--text-muted-on-light)}
 .hero-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px 25px;margin-top:28px}
-#mobile-booking-action {display:none}
 .hero-art {min-width:0}
 .editorial-art,.hero-image {height:clamp(400px,46vw,610px);border-radius:5px}
 .hero-image,.manifesto-image {background-color:var(--paper-soft);background-size:cover;background-position:center}
@@ -131,8 +130,6 @@ img {display:block;max-width:100%}
 .booking-modal-help,.booking-fallback {padding:8px 20px;font-size:13px}
 .booking-frame {width:100%;height:64dvh;min-height:160px;border:0;background:#fff}
 .booking-fallback {min-height:44px;text-decoration:underline;text-underline-offset:4px}
-.lightbox figure {color:white;text-align:center}
-.lightbox img {max-width:90vw;max-height:77dvh;object-fit:contain}
 .lightbox-close {position:absolute;top:15px;right:15px;color:white}
 
 @media (max-width:850px) {
@@ -151,7 +148,6 @@ img {display:block;max-width:100%}
 @media (max-width:600px) {
   .container {width:calc(100% - 36px)}
   #header-booking-action {display:none}
-  #mobile-booking-action {display:block}
   .header-actions {gap:4px}
   .hero-grid,.section-grid {grid-template-columns:minmax(0,1fr)}
   .hero h1 {font-size:clamp(60px,13vw,90px)}
@@ -187,9 +183,13 @@ img {display:block;max-width:100%}
 .service-image {grid-area:index}
 .service-row:has(.service-image) {grid-template-columns:56px minmax(0,1fr) auto}
 .service-row:has(.service-image):has(.service-price,.service-duration) {grid-template-columns:56px minmax(0,1fr) auto 15px}
-.lightbox {grid-template-rows:1fr auto 1fr;gap:10px}
-.lightbox img {grid-row:2}
-.lightbox p {grid-row:3;align-self:start;color:white}
+.lightbox {grid-template-rows:minmax(0,1fr) auto auto;gap:10px;padding:68px 15px 15px;color:white}
+.lightbox img {max-width:100%;max-height:100%;min-height:0;object-fit:contain}
+.lightbox p {margin:0;text-align:center}
+.lightbox-controls {display:flex;align-items:center;gap:14px}
+.lightbox-controls button {width:44px;height:44px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:20px}
+.lightbox-controls button:hover {background:#ffffff24}
+#lightbox-position {min-width:6ch;text-align:center;font-variant-numeric:tabular-nums}
 .button-arrow,.service-icon,.gallery-overlay >span:last-child {
   position:relative;display:inline-block;width:12px;height:12px;flex:none;font-size:0;
 }

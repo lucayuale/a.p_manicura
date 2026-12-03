@@ -660,18 +660,13 @@
 
   function renderActions() {
     const header = $('header-booking-action');
-    const mobileBooking = $('mobile-booking-action');
     const hero = $('hero-primary-action');
     const manifesto = $('manifesto-primary-action');
     const visit = $('visit-primary-action');
     if (mode === 'booking') {
       const consultationCalendar = consultationOnly && Boolean(bookingUrl);
       makeBookingAction(header, 'button button-outline header-book', consultationCalendar ? 'manifestoBooking' : 'bookNow', consultationCalendar);
-      if (mobileBooking && consultationCalendar) {
-        mobileBooking.hidden = false;
-        makeBookingAction(mobileBooking, 'button button-gold', 'manifestoBooking', true);
-      }
-      makeBookingAction(hero, 'button button-gold', 'heroBooking');
+      makeBookingAction(hero, 'button button-gold', consultationCalendar ? 'manifestoBooking' : 'heroBooking', consultationCalendar);
       makeBookingAction(manifesto, 'button button-gold', 'manifestoBooking');
       makeBookingAction(visit, 'button button-dark', 'visitBooking');
     } else {
@@ -770,17 +765,40 @@
 
   const lightbox = $('image-lightbox');
   const lightboxImage = $('lightbox-image');
+  const lightboxClose = $('lightbox-close');
+  const lightboxPrevious = $('lightbox-previous');
+  const lightboxNext = $('lightbox-next');
+  const lightboxControls = $('lightbox-controls');
+  const lightboxCaption = $('lightbox-caption');
+  const lightboxPosition = $('lightbox-position');
+  const lightboxItems = config.images.gallery || [];
+  let lightboxIndex = 0;
   let previousGalleryFocus = null;
-  function openLightbox(tile) {
-    const item = config.images.gallery?.[Number(tile.dataset.imageIndex)];
-    if (!item) return;
-    previousGalleryFocus = tile;
+
+  function showLightboxImage(index) {
+    lightboxIndex = index;
+    const item = lightboxItems[index];
     lightboxImage.src = safeImageSource(item.large || item.src);
     lightboxImage.alt = local(item.alt);
-    $('lightbox-caption').textContent = config.images.showGalleryCaptions === false ? '' : local(item.caption);
+    lightboxCaption.textContent = config.images.showGalleryCaptions === false ? '' : local(item.caption);
+    lightboxCaption.hidden = !lightboxCaption.textContent;
+    lightboxPosition.textContent = `${index + 1} / ${lightboxItems.length}`;
+  }
+
+  function stepLightbox(direction) {
+    const count = lightboxItems.length;
+    if (count > 1) showLightboxImage((lightboxIndex + direction + count) % count);
+  }
+
+  function openLightbox(tile) {
+    const index = Number(tile.dataset.imageIndex);
+    if (!lightboxItems[index]) return;
+    previousGalleryFocus = tile;
+    lightboxControls.hidden = lightboxItems.length < 2;
+    showLightboxImage(index);
     lightbox.hidden = false;
     document.body.classList.add('modal-open');
-    $('lightbox-close').focus();
+    lightboxClose.focus();
   }
   function closeLightbox() {
     lightbox.hidden = true;
@@ -792,9 +810,24 @@
     const tile = event.target.closest('[data-image-index]');
     if (tile) openLightbox(tile);
   });
-  $('lightbox-close').addEventListener('click', closeLightbox);
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightboxPrevious.addEventListener('click', () => stepLightbox(-1));
+  lightboxNext.addEventListener('click', () => stepLightbox(1));
   lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', event => {
+    if (!lightbox.hidden) {
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepLightbox(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+      if (event.key === 'Tab') {
+        const last = lightboxControls.hidden ? lightboxClose : lightboxNext;
+        if (event.shiftKey && document.activeElement === lightboxClose) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); lightboxClose.focus(); }
+      }
+      return;
+    }
     if (bookingModal && !bookingModal.hidden && event.key === 'Escape') closeBookingModal();
     if (bookingModal && !bookingModal.hidden && event.key === 'Tab') {
       const stops = [$('booking-modal-close'), $('booking-frame'), ...(!$('booking-fallback').hidden ? [$('booking-fallback')] : [])].filter(element => element && !element.hidden);
@@ -802,12 +835,10 @@
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
-    if (event.key === 'Escape' && !lightbox.hidden) closeLightbox();
     if (event.key === 'Escape' && nav.classList.contains('is-open')) {
       closeMenu();
       menuButton.focus();
     }
-    if (event.key === 'Tab' && !lightbox.hidden) { event.preventDefault(); $('lightbox-close').focus(); }
   });
 
   const revealObserver = 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
