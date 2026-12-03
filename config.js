@@ -50,10 +50,14 @@ window.VYB_CONFIG = {
     "compactHeroTitle": true
   },
   "images": {
-    "hero": "assets/verde-oliva.webp",
+    "hero": "assets/perfil-agos.webp",
     "heroAlt": {
-      "es": "Manicura verde oliva de A.P. Manicura",
-      "en": "Olive green nails by A.P. Manicura"
+      "es": "Collage en blanco y negro de Agos con herramientas y muestras de manicura",
+      "en": "Black-and-white collage of Agos with manicure tools and color samples"
+    },
+    "heroSize": {
+      "width": 1131,
+      "height": 1600
     },
     "manifesto": "",
     "gallery": [
@@ -775,8 +779,8 @@ window.VYB_CONFIG = {
       "requestRemoval": "Do you need removal?",
       "requestAvailability": "Preferred days or times (optional)",
       "requestPlaceholder": "Choose an option",
-      "requestSend": "Continue to WhatsApp",
-      "requestHelp": "Review and send the message in WhatsApp. The studio will confirm your appointment.",
+      "requestSend": "Open my message in WhatsApp",
+      "requestHelp": "Your message will be filled in automatically. Tap Send in WhatsApp to share it with the studio.",
       "requestError": "Select a service and fill in the required options.",
       "requestIntro": "Hi! I’d like to ask about an appointment.",
       "requestAvailabilityMessage": "Availability",
@@ -913,8 +917,8 @@ window.VYB_CONFIG = {
       "requestRemoval": "¿Necesitás retirado?",
       "requestAvailability": "Días u horarios que te sirven (opcional)",
       "requestPlaceholder": "Seleccioná una opción",
-      "requestSend": "Continuar en WhatsApp",
-      "requestHelp": "Revisá el mensaje y envialo desde WhatsApp. El turno queda sujeto a confirmación del salón.",
+      "requestSend": "Abrir mi consulta en WhatsApp",
+      "requestHelp": "Tu mensaje se completa automáticamente. Tocá Enviar en WhatsApp para que le llegue al salón.",
       "requestError": "Elegí el servicio y completá las opciones indicadas.",
       "requestIntro": "¡Hola! Quiero consultar por un turno.",
       "requestAvailabilityMessage": "Disponibilidad",

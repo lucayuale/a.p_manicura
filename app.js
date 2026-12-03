@@ -455,9 +455,7 @@
       availability && t('requestAvailabilityMessage') + ': ' + availability,
       requestConfig.depositPercent && t('requestDepositMessage')
     ].filter(Boolean).join('\n');
-    const url = new URL(whatsappUrl);
-    url.searchParams.set('text', message);
-    window.location.assign(url.href);
+    window.location.assign(whatsappUrl + '?text=' + encodeURIComponent(message));
   });
 
   function renderAftercare() {

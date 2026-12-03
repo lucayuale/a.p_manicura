@@ -405,6 +405,8 @@ img {display:block;max-width:100%}
 }
 .hero-image {overflow:hidden;background-image:none}
 .hero-image img {height:100%;width:100%;object-fit:cover;object-position:center}
+.hero-art:has(.hero-image img[width][height]) {width:100%;max-width:445px;justify-self:center}
+.hero-image:has(img[width][height]),.hero-image img[width][height] {height:auto}
 .gallery-controls {display:flex;justify-content:flex-end;gap:8px;margin:-24px 0 12px}
 .gallery-controls button {width:44px;height:44px;background:transparent;border:1px solid var(--line);border-radius:50%;font-size:19px;line-height:1}
 .gallery-controls button:hover:not(:disabled) {color:var(--button-text);background:var(--button);border-color:var(--button)}
