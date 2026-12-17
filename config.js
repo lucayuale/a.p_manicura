@@ -420,7 +420,7 @@ window.VYB_CONFIG = {
   },
   "booking": {
     "mode": "modal",
-    "url": "https://agostinac7ch.setmore.com/agostinapaganini",
+    "url": "https://ap-manicura.setmore.com/",
     "request": {
       "priceExtraNote": {
         "es": "Los diseños en 3D se cobran aparte.",
